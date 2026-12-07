@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORK JOB — Master Admin Control Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1eff7;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+    .admin-top-grad {
+      background: linear-gradient(135deg, #3d0854 0%, #641587 55%, #7b2cbf 100%);
+    }
+    .admin-btn {
+      background: linear-gradient(90deg, #641587 0%, #430a5d 100%);
+    }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px -15px rgba(61, 8, 84, 0.18);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- ১. অ্যাডমিন লগইন স্ক্রিন (PIN / Password: 2009) -->
+  <!-- ===================================================================== -->
+  <div id="admin-lock-screen" class="min-h-screen flex items-center justify-center p-4 admin-top-grad">
+    <div class="w-full max-w-md bg-white rounded-3xl p-7 shadow-2xl space-y-5">
+      <div class="text-center space-y-1">
+        <div class="mx-auto w-16 h-16 rounded-2xl admin-top-grad text-white font-extrabold text-xl flex items-center justify-center shadow-md">
+          WJ
+        </div>
+        <h1 class="text-2xl font-extrabold text-[#3d0854] pt-2">WORK JOB Admin Panel</h1>
+        <p class="text-xs text-slate-500">অ্যাডমিন প্যানেলে প্রবেশ করতে লগইন কোড দিন</p>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-xs font-bold text-slate-700">Admin Access Code / PIN</label>
+        <input
+          id="admin-pin-input"
+          type="password"
+          placeholder="লগইন পিন লিখুন"
+          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:border-[#641587]"
+          onkeydown="if(event.key==='Enter') unlockAdmin()"
+        />
+        <button
+          onclick="unlockAdmin()"
+          class="w-full py-3.5 rounded-xl admin-btn text-white font-extrabold text-sm tracking-wider shadow-lg active:scale-[0.99] transition"
+        >
+          UNLOCK ADMIN PANEL
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ২. মেইন অ্যাডমিন কন্ট্রোল ড্যাশবোর্ড -->
+  <!-- ===================================================================== -->
+  <div id="admin-dashboard" class="hidden min-h-screen pb-14">
+    <!-- Top Header -->
+    <header class="admin-top-grad text-white sticky top-0 z-30 shadow-md">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">MASTER ADMIN</span>
+          <div>
+            <h2 class="text-base font-extrabold leading-tight">WORK JOB Control Center</h2>
+            <p id="db-mode-badge" class="text-[11px] text-purple-200">Local Sync Mode • User Panel Connected</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="auto-feed-toggle-btn"
+            onclick="toggleAutoPaymentFeed()"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold shadow transition"
+          >
+            অটো লাইভ পেমেন্ট: ON
+          </button>
+          <button
+            onclick="lockAdmin()"
+            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
+          >
+            লক করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub Navigation -->
+      <div class="bg-black/15 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2 text-xs font-bold">
+          <button onclick="switchAdminSection('requests')" data-sec="requests" class="sec-tab px-3.5 py-1.5 rounded-lg bg-white text-[#3d0854]">
+            💳 ডিপোজিট ও উত্তোলন
+          </button>
+          <button onclick="switchAdminSection('packages')" data-sec="packages" class="sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10">
+            📦 প্যাকেজ ম্যানেজমেন্ট
+          </button>
+          <button onclick="switchAdminSection('settings')" data-sec="settings" class="sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10">
+            ⚙️ নাম্বার ও নিয়ম সেটিংস
+          </button>
+          <button onclick="switchAdminSection('users')" data-sec="users" class="sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10">
+            👥 ইউজার তালিকা
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pt-5 space-y-6">
+
+      <!-- Overview Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div class="panel-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">মোট ইউজার</p>
+          <p id="stat-total-users" class="text-2xl font-extrabold text-[#3d0854] mt-1">0</p>
+        </div>
+        <div class="panel-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">পেন্ডিং রিকোয়েস্ট</p>
+          <p id="stat-pending-reqs" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="panel-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">অনুমোদিত ডিপোজিট</p>
+          <p id="stat-approved-dep" class="text-2xl font-extrabold text-emerald-600 mt-1">৳0</p>
+        </div>
+        <div class="panel-card rounded-2xl p-4">
+          <p class="text-xs text-slate-500">অনুমোদিত উত্তোলন</p>
+          <p id="stat-approved-wd" class="text-2xl font-extrabold text-rose-600 mt-1">৳0</p>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 1: DEPOSIT & WITHDRAW REQUESTS -->
+      <!-- ================================================================= -->
+      <section id="sec-requests" class="admin-sec space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[#3d0854]">ডিপোজিট ও উত্তোলনের রিকোয়েস্টসমূহ</h3>
+          <span class="text-xs text-slate-500">Approve করলে ইউজারের ব্যালেন্স স্বয়ংক্রিয়ভাবে আপডেট হবে</span>
+        </div>
+
+        <div id="admin-requests-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 2: PACKAGES MANAGEMENT (Add / Edit / Delete / Adjust) -->
+      <!-- ================================================================= -->
+      <section id="sec-packages" class="admin-sec hidden space-y-5">
+        <div class="panel-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-[#3d0854]">নতুন প্যাকেজ যুক্ত করুন</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <input id="new-pkg-name" type="text" placeholder="প্যাকেজের নাম (যেমন: VIP Gold)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <input id="new-pkg-price" type="number" placeholder="দাম (৳, যেমন: 1500)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <input id="new-pkg-ads" type="number" placeholder="দৈনিক অ্যাড (যেমন: 5)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <input id="new-pkg-reward" type="number" placeholder="প্রতি অ্যাড আয় (৳100)" value="100" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <input id="new-pkg-wd-days" type="number" placeholder="উত্তোলন দিন পরপর (যেমন: 2)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+            <button onclick="addNewPackage()" class="py-2.5 px-4 rounded-xl admin-btn text-white text-xs font-extrabold shadow">
+              + প্যাকেজ যোগ করুন
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-[#3d0854]">বর্তমান প্যাকেজসমূহ (দাম, অ্যাড ও দিন কমানো-বাড়ানো যাবে)</h3>
+          <div id="admin-packages-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 3: PAYMENT NUMBERS & PLATFORM RULES -->
+      <!-- ================================================================= -->
+      <section id="sec-settings" class="admin-sec hidden space-y-5">
+        <div class="panel-card rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-[#3d0854]">পেমেন্ট নাম্বার ও মূল নিয়মাবলি</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">বিকাশ (bKash) নাম্বার</label>
+              <input id="cfg-bkash" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">নগদ (Nagad) নাম্বার</label>
+              <input id="cfg-nagad" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">রকেট (Rocket) নাম্বার</label>
+              <input id="cfg-rocket" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">লগইন বোনাস (৳)</label>
+              <input id="cfg-bonus" type="number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">সর্বনিম্ন উত্তোলন সীমা (৳)</label>
+              <input id="cfg-min-wd" type="number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">অটো লাইভ পেমেন্ট স্ট্যাটাস</label>
+              <select id="cfg-autofeed" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                <option value="true">ON (সবসময় চলমান)</option>
+                <option value="false">OFF (বন্ধ রাখা)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">হোমপেজের চলমান নোটিস (Notice)</label>
+            <input id="cfg-notice" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+
+          <button onclick="saveAdminSettings()" class="px-6 py-3 rounded-xl admin-btn text-white text-xs font-extrabold shadow">
+            সব সেটিংস সংরক্ষণ করুন
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 4: USERS & BALANCE CONTROL -->
+      <!-- ================================================================= -->
+      <section id="sec-users" class="admin-sec hidden space-y-4">
+        <h3 class="text-base font-extrabold text-[#3d0854]">রেজিস্টার্ড ইউজার ও ব্যালেন্স নিয়ন্ত্রণ</h3>
+        <div id="admin-users-list" class="space-y-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+<!-- Firebase Compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+  const ADMIN_ACCESS_PIN = "2009";
+
+  // ইউজার প্যানেলের (index.html) সাথে একই কনফিগারেশন ব্যবহার করুন
+  const FIREBASE_CONFIG = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const INITIAL_STATE = {
+    settings: {
+      notice: "WORK JOB প্ল্যাটফর্মে স্বাগতম! লগইন বোনাস ১০০ টাকা, সর্বনিম্ন প্যাকেজ ৫০০ টাকা (দিনে ৩টি অ্যাড × ১০০ টাকা = ৩০০ টাকা) এবং সর্বনিম্ন উত্তোলন ৮০০ টাকা।",
+      loginBonus: 100,
+      minWithdraw: 800,
+      adReward: 100,
+      autoFeedEnabled: true,
+      paymentNumbers: {
+        bkash: "01700000000",
+        nagad: "01800000000",
+        rocket: "01900000000"
+      }
+    },
+    packages: [
+      { id: "p-500", name: "Starter 500", price: 500, dailyAds: 3, adReward: 100, withdrawEveryDays: 2, validityDays: 30 },
+      { id: "p-1000", name: "Growth 1000", price: 1000, dailyAds: 6, adReward: 100, withdrawEveryDays: 2, validityDays: 45 },
+      { id: "p-2000", name: "Pro 2000", price: 2000, dailyAds: 10, adReward: 100, withdrawEveryDays: 1, validityDays: 60 },
+      { id: "p-5000", name: "VIP 5000", price: 5000, dailyAds: 18, adReward: 100, withdrawEveryDays: 1, validityDays: 90 }
+    ],
+    users: {},
+    requests: {},
+    liveFeed: []
+  };
+
+  let db = null;
+  let isLiveDb = false;
+  let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+
+  function unlockAdmin() {
+    const pin = document.getElementById("admin-pin-input").value.trim();
+    if (pin !== ADMIN_ACCESS_PIN) {
+      alert("ভুল পিন! সঠিক লগইন কোড দিন।");
+      return;
+    }
+    sessionStorage.setItem("wj_admin_unlocked", "1");
+    document.getElementById("admin-pin-input").value = "";
+    syncAdminView();
+  }
+
+  function lockAdmin() {
+    sessionStorage.removeItem("wj_admin_unlocked");
+    syncAdminView();
+  }
+
+  function syncAdminView() {
+    const unlocked = sessionStorage.getItem("wj_admin_unlocked") === "1";
+    document.getElementById("admin-lock-screen").classList.toggle("hidden", unlocked);
+    document.getElementById("admin-dashboard").classList.toggle("hidden", !unlocked);
+    if (unlocked) renderAdminPanel();
+  }
+
+  function initAdminDb() {
+    if (FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.database();
+      isLiveDb = true;
+      document.getElementById("db-mode-badge").textContent = "Firebase Realtime Sync • Live Connected";
+
+      db.ref("workjob_system").on("value", (snap) => {
+        const remote = snap.val();
+        if (remote) {
+          state = {
+            ...INITIAL_STATE,
+            ...remote,
+            settings: {
+              ...INITIAL_STATE.settings,
+              ...(remote.settings || {}),
+              paymentNumbers: {
+                ...INITIAL_STATE.settings.paymentNumbers,
+                ...((remote.settings && remote.settings.paymentNumbers) || {})
+              }
+            }
+          };
+          renderAdminPanel();
+        }
+      });
+    } else {
+      const local = localStorage.getItem("wj_system_state");
+      if (local) state = JSON.parse(local);
+      else localStorage.setItem("wj_system_state", JSON.stringify(INITIAL_STATE));
+      renderAdminPanel();
+    }
+    syncAdminView();
+  }
+
+  function commitAdminState(nextState) {
+    state = nextState;
+    if (isLiveDb && db) {
+      db.ref("workjob_system").set(state);
+    } else {
+      localStorage.setItem("wj_system_state", JSON.stringify(state));
+      renderAdminPanel();
+    }
+  }
+
+  function switchAdminSection(secName) {
+    document.querySelectorAll(".admin-sec").forEach((s) => s.classList.add("hidden"));
+    document.getElementById("sec-" + secName)?.classList.remove("hidden");
+
+    document.querySelectorAll(".sec-tab").forEach((b) => {
+      const isActive = b.getAttribute("data-sec") === secName;
+      b.className = isActive
+        ? "sec-tab px-3.5 py-1.5 rounded-lg bg-white text-[#3d0854]"
+        : "sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10";
+    });
+  }
+
+  // =========================================================================
+  // Auto Live Payment Toggle
+  // =========================================================================
+  function toggleAutoPaymentFeed() {
+    const current = state.settings?.autoFeedEnabled !== false;
+    const nextSettings = { ...state.settings, autoFeedEnabled: !current };
+    commitAdminState({ ...state, settings: nextSettings });
+  }
+
+  // =========================================================================
+  // Requests Approve / Reject
+  // =========================================================================
+  function handleRequestAction(reqId, decision) {
+    const reqs = { ...(state.requests || {}) };
+    const req = reqs[reqId];
+    if (!req || req.status !== "Pending") return;
+
+    const users = { ...(state.users || {}) };
+    const u = users[req.userPhone];
+
+    if (decision === "Approved" && u) {
+      const amt = Number(req.amount || 0);
+      if (req.type === "deposit") {
+        u.balance = Number(u.balance || 0) + amt;
+        u.deposited = Number(u.deposited || 0) + amt;
+      } else if (req.type === "withdraw") {
+        if (Number(u.balance || 0) < amt) {
+          alert("ইউজারের ব্যালেন্সে পর্যাপ্ত টাকা নেই।");
+          return;
+        }
+        u.balance = Number(u.balance || 0) - amt;
+        u.withdrawn = Number(u.withdrawn || 0) + amt;
+      }
+      users[req.userPhone] = u;
+    }
+
+    reqs[reqId] = { ...req, status: decision };
+
+    const liveFeed = decision === "Approved"
+      ? [
+          {
+            name: req.userName,
+            label: `${req.type === "deposit" ? "ডিপোজিট" : "উত্তোলন"} (${req.method})`,
+            phone: String(req.userPhone).slice(0, 3) + "****" + String(req.userPhone).slice(-2),
+            amount: req.amount,
+            type: req.type === "deposit" ? "in" : "out",
+            ago: "এইমাত্র"
+          },
+          ...(state.liveFeed || [])
+        ].slice(0, 12)
+      : (state.liveFeed || []);
+
+    commitAdminState({ ...state, users, requests: reqs, liveFeed });
+  }
+
+  // =========================================================================
+  // Packages Add / Edit / Delete
+  // =========================================================================
+  function addNewPackage() {
+    const name = document.getElementById("new-pkg-name").value.trim();
+    const price = Number(document.getElementById("new-pkg-price").value);
+    const dailyAds = Number(document.getElementById("new-pkg-ads").value);
+    const adReward = Number(document.getElementById("new-pkg-reward").value || 100);
+    const withdrawEveryDays = Number(document.getElementById("new-pkg-wd-days").value || 2);
+
+    if (!name || !price || price < 500 || !dailyAds) {
+      alert("প্যাকেজের নাম, সর্বনিম্ন ৫০০ টাকা দাম এবং দৈনিক অ্যাড সংখ্যা সঠিকভাবে দিন।");
+      return;
+    }
+
+    const nextPkgs = [
+      ...(state.packages || []),
+      {
+        id: "pkg-" + Date.now(),
+        name,
+        price,
+        dailyAds,
+        adReward,
+        withdrawEveryDays,
+        validityDays: 30
+      }
+    ];
+
+    document.getElementById("new-pkg-name").value = "";
+    document.getElementById("new-pkg-price").value = "";
+    document.getElementById("new-pkg-ads").value = "";
+    document.getElementById("new-pkg-wd-days").value = "";
+
+    commitAdminState({ ...state, packages: nextPkgs });
+    alert("নতুন প্যাকেজ যুক্ত হয়েছে!");
+  }
+
+  function updateExistingPackage(pkgId) {
+    const price = Number(document.getElementById(`pkg-price-${pkgId}`).value);
+    const dailyAds = Number(document.getElementById(`pkg-ads-${pkgId}`).value);
+    const adReward = Number(document.getElementById(`pkg-reward-${pkgId}`).value);
+    const withdrawEveryDays = Number(document.getElementById(`pkg-wd-${pkgId}`).value);
+
+    const nextPkgs = (state.packages || []).map((p) =>
+      p.id === pkgId ? { ...p, price, dailyAds, adReward, withdrawEveryDays } : p
+    );
+
+    commitAdminState({ ...state, packages: nextPkgs });
+    alert("প্যাকেজের তথ্য আপডেট হয়েছে!");
+  }
+
+  function deletePackage(pkgId) {
+    if (!confirm("আপনি কি এই প্যাকেজটি মুছে ফেলতে চান?")) return;
+    const nextPkgs = (state.packages || []).filter((p) => p.id !== pkgId);
+    commitAdminState({ ...state, packages: nextPkgs });
+  }
+
+  // =========================================================================
+  // Settings Save & User Balance Adjustment
+  // =========================================================================
+  function saveAdminSettings() {
+    const bkash = document.getElementById("cfg-bkash").value.trim();
+    const nagad = document.getElementById("cfg-nagad").value.trim();
+    const rocket = document.getElementById("cfg-rocket").value.trim();
+    const loginBonus = Number(document.getElementById("cfg-bonus").value ?? 100);
+    const minWithdraw = Number(document.getElementById("cfg-min-wd").value ?? 800);
+    const autoFeedEnabled = document.getElementById("cfg-autofeed").value === "true";
+    const notice = document.getElementById("cfg-notice").value.trim();
+
+    const nextSettings = {
+      ...state.settings,
+      loginBonus,
+      minWithdraw,
+      autoFeedEnabled,
+      notice,
+      paymentNumbers: { bkash, nagad, rocket }
+    };
+
+    commitAdminState({ ...state, settings: nextSettings });
+    alert("সব সেটিংস সংরক্ষণ করা হয়েছে এবং ইউজার প্যানেলে সিঙ্ক হয়েছে!");
+  }
+
+  function adjustUserBalance(phone) {
+    const users = { ...(state.users || {}) };
+    const u = users[phone];
+    if (!u) return;
+
+    const delta = Number(prompt(`${u.name} (${phone}) -এর ব্যালেন্সে কত টাকা যোগ বা বিয়োগ করতে চান? (যেমন: 500 বা -200)`));
+    if (!delta || Number.isNaN(delta)) return;
+
+    u.balance = Math.max(0, Number(u.balance || 0) + delta);
+    users[phone] = u;
+    commitAdminState({ ...state, users });
+  }
+
+  // =========================================================================
+  // Render Admin Dashboard
+  // =========================================================================
+  function renderAdminPanel() {
+    const usersArr = Object.values(state.users || {});
+    const reqsArr = Object.values(state.requests || {}).reverse();
+
+    const pendingCount = reqsArr.filter((r) => r.status === "Pending").length;
+    const approvedDepSum = reqsArr
+      .filter((r) => r.type === "deposit" && r.status === "Approved")
+      .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+    const approvedWdSum = reqsArr
+      .filter((r) => r.type === "withdraw" && r.status === "Approved")
+      .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+
+    document.getElementById("stat-total-users").textContent = usersArr.length;
+    document.getElementById("stat-pending-reqs").textContent = pendingCount;
+    document.getElementById("stat-approved-dep").textContent = "৳" + approvedDepSum.toLocaleString("en-BD");
+    document.getElementById("stat-approved-wd").textContent = "৳" + approvedWdSum.toLocaleString("en-BD");
+
+    const feedOn = state.settings?.autoFeedEnabled !== false;
+    const toggleBtn = document.getElementById("auto-feed-toggle-btn");
+    toggleBtn.textContent = feedOn ? "অটো লাইভ পেমেন্ট: ON" : "অটো লাইভ পেমেন্ট: OFF";
+    toggleBtn.className = feedOn
+      ? "px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold shadow"
+      : "px-3.5 py-2 rounded-xl bg-rose-500 text-white text-xs font-extrabold shadow";
+
+    // Requests List
+    document.getElementById("admin-requests-list").innerHTML = reqsArr.length === 0
+      ? `<div class="panel-card rounded-2xl p-8 text-center text-xs text-slate-400">এখনো কোনো ডিপোজিট বা উত্তোলনের রিকোয়েস্ট আসেনি।</div>`
+      : reqsArr.map((r) => `
+          <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                  r.type === "deposit" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                }">
+                  ${r.type === "deposit" ? "ডিপোজিট" : "উত্তোলন"}
+                </span>
+                <span class="font-bold text-sm text-slate-900">${r.userName}</span>
+                <span class="text-xs text-slate-500">(${r.userPhone} • ${r.userUid})</span>
+              </div>
+              <p class="text-xs text-slate-600">
+                মাধ্যম: <strong>${r.method}</strong> • ${r.type === "deposit" ? "TrxID" : "Personal নম্বর"}: <strong>${r.ref}</strong> • সময়: ${r.createdAt}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-base font-extrabold text-[#3d0854]">৳${Number(r.amount).toLocaleString("en-BD")}</span>
+              ${
+                r.status === "Pending"
+                  ? `
+                    <button onclick="handleRequestAction('${r.id}', 'Approved')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">
+                      Approve
+                    </button>
+                    <button onclick="handleRequestAction('${r.id}', 'Rejected')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow">
+                      Reject
+                    </button>
+                  `
+                  : `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+                      r.status === "Approved" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
+                    }">${r.status}</span>`
+              }
+            </div>
+          </div>
+        `).join("");
+
+    // Packages List
+    document.getElementById("admin-packages-list").innerHTML = (state.packages || []).map((p) => `
+      <div class="panel-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="font-extrabold text-sm text-[#3d0854]">${p.name}</h4>
+          <button onclick="deletePackage('${p.id}')" class="text-xs font-bold text-rose-600 hover:underline">মুছুন</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label class="text-slate-500 block mb-0.5">প্যাকেজের দাম (৳)</label>
+            <input id="pkg-price-${p.id}" type="number" value="${p.price}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="text-slate-500 block mb-0.5">দৈনিক অ্যাড সংখ্যা</label>
+            <input id="pkg-ads-${p.id}" type="number" value="${p.dailyAds}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="text-slate-500 block mb-0.5">প্রতি অ্যাড আয় (৳)</label>
+            <input id="pkg-reward-${p.id}" type="number" value="${p.adReward}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="text-slate-500 block mb-0.5">উত্তোলন দিন পরপর</label>
+            <input id="pkg-wd-${p.id}" type="number" value="${p.withdrawEveryDays}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
+          </div>
+        </div>
+        <button onclick="updateExistingPackage('${p.id}')" class="w-full py-2.5 rounded-xl admin-btn text-white text-xs font-bold">
+          পরিবর্তন সেভ করুন
+        </button>
+      </div>
+    `).join("");
+
+    // Settings Form Fill
+    const nums = state.settings?.paymentNumbers || {};
+    document.getElementById("cfg-bkash").value = nums.bkash || "";
+    document.getElementById("cfg-nagad").value = nums.nagad || "";
+    document.getElementById("cfg-rocket").value = nums.rocket || "";
+    document.getElementById("cfg-bonus").value = state.settings?.loginBonus ?? 100;
+    document.getElementById("cfg-min-wd").value = state.settings?.minWithdraw ?? 800;
+    document.getElementById("cfg-autofeed").value = String(feedOn);
+    document.getElementById("cfg-notice").value = state.settings?.notice || "";
+
+    // Users List
+    document.getElementById("admin-users-list").innerHTML = usersArr.length === 0
+      ? `<div class="panel-card rounded-2xl p-8 text-center text-xs text-slate-400">এখনো কোনো ইউজার রেজিস্ট্রেশন করেনি।</div>`
+      : usersArr.map((u) => `
+          <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <p class="font-extrabold text-sm text-slate-900">${u.name} <span class="text-purple-700">(${u.uid})</span></p>
+              <p class="text-slate-500 mt-0.5">নম্বর: <strong>${u.phone}</strong> • প্যাকেজ: <strong>${u.activePackageName || "নেই"}</strong> • ডিপোজিট: <strong>৳${Number(u.deposited || 0)}</strong></p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-extrabold text-emerald-700">ব্যালেন্স: ৳${Number(u.balance || 0).toFixed(2)}</span>
+              <button onclick="adjustUserBalance('${u.phone}')" class="px-3 py-2 rounded-xl bg-purple-100 text-[#3d0854] font-extrabold">
+                ব্যালেন্স এডিট
+              </button>
+            </div>
+          </div>
+        `).join("");
+  }
+
+  initAdminDb();
+</script>
+</body>
+</html>
