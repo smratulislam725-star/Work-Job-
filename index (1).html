@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORK JOB — Premium Digital Earning & Ads Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wj-navy: #022c22;
+      --wj-indigo: #064e3b;
+      --wj-royal: #0f766e;
+      --wj-emerald: #10b981;
+      --wj-gold: #f59e0b;
+    }
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #ccfbf1 0%, #f0fdfa 48%, #e2e8f0 100%);
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+    .app-frame {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #f8fafc;
+      box-shadow: 0 28px 80px rgba(4, 47, 46, 0.24);
+      position: relative;
+      overflow-x: hidden;
+    }
+    .premium-header {
+      background: linear-gradient(155deg, #022c22 0%, #064e3b 50%, #0f766e 100%);
+    }
+    .premium-btn {
+      background: linear-gradient(95deg, #0d9488 0%, #059669 55%, #064e3b 100%);
+    }
+    .gold-btn {
+      background: linear-gradient(95deg, #f59e0b 0%, #d97706 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(6, 78, 59, 0.09);
+      box-shadow: 0 12px 30px -12px rgba(4, 47, 46, 0.15);
+    }
+    .marquee-track {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: runTicker 20s linear infinite;
+    }
+    @keyframes runTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .pay-choice.selected {
+      border-color: #0d9488;
+      background: #f0fdfa;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.16);
+    }
+    @keyframes popSmooth {
+      0% { opacity: 0; transform: translateY(16px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .popup-smooth {
+      animation: popSmooth 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .live-dot {
+      animation: pulseDot 1.4s infinite;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-frame">
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 1: PREMIUM APP-STYLE AUTH (GOOGLE SIGN-IN + EMAIL/PASSWORD)       -->
+  <!-- ========================================================================= -->
+  <div id="view-auth" class="min-h-screen flex flex-col justify-center px-5 py-8 premium-header text-white relative overflow-hidden">
+    <div class="absolute -top-24 -left-20 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-20 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+
+    <!-- App Top Floating Header -->
+    <div class="text-center mb-6 relative z-10 space-y-2">
+      <div class="mx-auto w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-emerald-300 p-[2px] shadow-xl">
+        <div class="w-full h-full rounded-[22px] bg-slate-950 flex flex-col items-center justify-center">
+          <span class="text-lg font-extrabold text-amber-300 leading-none">WJ</span>
+          <span class="text-[7px] font-extrabold text-teal-200 tracking-widest mt-0.5">APP</span>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-emerald-300">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+        <span>WORK JOB • OFFICIAL MOBILE APP</span>
+      </div>
+      <h1 id="auth-heading" class="text-2xl font-extrabold tracking-tight text-white">স্মার্ট আর্নিং অ্যাপে স্বাগতম</h1>
+      <p id="auth-sub" class="text-xs text-teal-100/90 max-w-[320px] mx-auto leading-relaxed">
+        এক ক্লিকে Google / Gmail দিয়ে অথবা ইমেইল ও পাসওয়ার্ড দিয়ে নিরাপদে আপনার অ্যাকাউন্টে প্রবেশ করুন
+      </p>
+    </div>
+
+    <!-- Floating App Glass Card -->
+    <div class="bg-white/95 backdrop-blur-xl text-slate-900 rounded-[30px] p-6 shadow-2xl border border-white/40 relative z-10 space-y-4">
+
+      <!-- 1-Click Google Sign-In Button -->
+      <button type="button" onclick="signInWithGoogleAccount()" class="w-full py-3.5 px-4 rounded-2xl bg-slate-950 hover:bg-slate-900 text-white font-bold text-sm flex items-center justify-center gap-3 shadow-lg shadow-slate-950/25 active:scale-[0.98] transition">
+        <span class="w-6 h-6 rounded-full bg-white text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-xs">G</span>
+        <span>Google / Gmail দিয়ে এক ক্লিকে লগইন</span>
+      </button>
+
+      <div class="flex items-center gap-3 text-[11px] text-slate-400 font-bold">
+        <div class="flex-1 h-px bg-slate-200"></div>
+        <span>অথবা ইমেইল ও পাসওয়ার্ড</span>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+
+      <!-- Mode Switch Pills -->
+      <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-teal-50/90 border border-teal-100 text-xs font-extrabold">
+        <button id="pill-login" type="button" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl bg-white text-teal-900 shadow-xs transition">
+          লগইন (Sign In)
+        </button>
+        <button id="pill-register" type="button" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-slate-500 transition">
+          নতুন অ্যাকাউন্ট
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="box-login" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল অ্যাড্রেস (Email / Gmail)</label>
+          <div class="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus-within:border-teal-600 focus-within:bg-white transition">
+            <span>✉️</span>
+            <input id="login-email" type="email" placeholder="example@gmail.com" class="w-full text-sm bg-transparent focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">পাসওয়ার্ড (Password)</label>
+          <div class="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl border border-slate-200 bg-slate-50 focus-within:border-teal-600 focus-within:bg-white transition">
+            <span>🔒</span>
+            <input id="login-pass" type="password" placeholder="আপনার পাসওয়ার্ড লিখুন" class="w-full text-sm bg-transparent focus:outline-none" />
+            <button type="button" onclick="togglePassEye('login-pass')" class="text-xs text-slate-400 font-bold">👁️</button>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="switchAuthTab('reset')" class="text-xs font-bold text-teal-700 hover:underline">
+            পাসওয়ার্ড ভুলে গেছেন?
+          </button>
+        </div>
+
+        <button type="button" onclick="loginWithEmail()" class="w-full py-3.5 rounded-2xl premium-btn text-white font-extrabold text-sm tracking-wide shadow-lg shadow-teal-900/25 active:scale-[0.98] transition">
+          অ্যাপে প্রবেশ করুন →
+        </button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="box-register" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">আপনার পূর্ণ নাম</label>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus-within:border-teal-600 focus-within:bg-white transition">
+            <span>👤</span>
+            <input id="reg-name" type="text" placeholder="যেমন: আপনার পূর্ণ নাম লিখুন" class="w-full text-sm bg-transparent focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ইমেইল অ্যাড্রেস (Email / Gmail)</label>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus-within:border-teal-600 focus-within:bg-white transition">
+            <span>✉️</span>
+            <input id="reg-email" type="email" placeholder="example@gmail.com" class="w-full text-sm bg-transparent focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">নতুন পাসওয়ার্ড</label>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus-within:border-teal-600 focus-within:bg-white transition">
+            <span>🔒</span>
+            <input id="reg-pass" type="password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" class="w-full text-sm bg-transparent focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">রেফার কোড (ঐচ্ছিক — বোনাস পেতে)</label>
+          <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 focus-within:border-amber-500 focus-within:bg-white transition">
+            <span>🎁</span>
+            <input id="reg-refer" type="text" placeholder="বন্ধুর রেফার ID থাকলে লিখুন (যেমন: WJ12345)" class="w-full text-sm bg-transparent focus:outline-none uppercase" />
+          </div>
+        </div>
+
+        <button type="button" onclick="registerWithEmail()" class="w-full py-3.5 rounded-2xl premium-btn text-white font-extrabold text-sm tracking-wide shadow-lg shadow-teal-900/25 active:scale-[0.98] transition">
+          নতুন অ্যাকাউন্ট খুলুন ও বোনাস নিন →
+        </button>
+      </div>
+
+      <!-- PASSWORD RESET FORM -->
+      <div id="box-reset" class="hidden space-y-3.5">
+        <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 text-xs text-teal-950 leading-relaxed">
+          আপনার রেজিস্টার্ড ইমেইল লিখুন। আপনার Gmail ইনবক্সে সরাসরি পাসওয়ার্ড রিসেট লিংক পাঠানো হবে।
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">আপনার ইমেইল অ্যাড্রেস</label>
+          <input id="reset-email" type="email" placeholder="example@gmail.com" class="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 text-sm focus:outline-none focus:border-teal-600" />
+        </div>
+        <button type="button" onclick="sendEmailPasswordReset()" class="w-full py-3.5 rounded-2xl premium-btn text-white font-extrabold text-sm shadow">
+          রিসেট লিংক পাঠান
+        </button>
+        <button type="button" onclick="switchAuthTab('login')" class="w-full text-center text-xs font-bold text-slate-600 hover:underline">
+          ← লগইন স্ক্রিনে ফিরে যান
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 2: MAIN USER DASHBOARD                                            -->
+  <!-- ========================================================================= -->
+  <div id="view-main" class="hidden pb-24">
+
+    <!-- TAB: HOME -->
+    <div id="tab-home" class="app-tab">
+      <div class="premium-header text-white pt-4 pb-7 px-4 rounded-b-[30px] shadow-lg relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between relative z-10">
+          <button onclick="openAiSupport()" class="px-3 py-1.5 rounded-full bg-white/15 border border-white/15 flex items-center gap-1.5 text-xs font-bold text-amber-200">
+            <span>✦</span>
+            <span>AI সাপোর্ট</span>
+          </button>
+
+          <div class="w-14 h-14 rounded-2xl p-[2px] bg-gradient-to-tr from-amber-400 via-yellow-200 to-emerald-400 shadow-md">
+            <div class="w-full h-full rounded-2xl bg-slate-950 flex flex-col items-center justify-center">
+              <span class="text-sm font-extrabold text-amber-300 leading-none">WJ</span>
+              <span class="text-[7px] font-bold text-white tracking-wider mt-0.5">WORK JOB</span>
+            </div>
+          </div>
+
+          <button onclick="logoutUser()" title="লগআউট" class="w-9 h-9 rounded-full bg-white/15 border border-white/15 text-white flex items-center justify-center font-bold text-sm">
+            ↪
+          </button>
+        </div>
+
+        <div class="text-center mt-3 relative z-10">
+          <p class="text-sm font-extrabold flex items-center justify-center gap-1.5 flex-wrap">
+            <span id="home-name">Member</span>
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold">✓</span>
+            <span class="text-xs font-medium text-teal-200">• ID: <span id="home-uid">WJ00000</span></span>
+          </p>
+
+          <button onclick="revealBalance()" class="mt-3 mx-auto bg-white text-slate-950 px-5 py-2 rounded-full font-extrabold text-sm shadow-lg inline-flex items-center gap-2 active:scale-95 transition">
+            <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-xs flex items-center justify-center">৳</span>
+            <span id="home-bal-pill">Tap for Balance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Notice Bar -->
+      <div class="bg-amber-50 border-b border-amber-200/80 px-3 py-2 flex items-center gap-2 text-xs">
+        <span class="px-2 py-0.5 rounded bg-amber-500 text-white font-extrabold text-[10px] shrink-0">NOTICE</span>
+        <div class="marquee-track flex-1 text-slate-800 font-semibold">
+          <span id="home-notice-marquee" class="marquee-content">
+            WORK JOB প্ল্যাটফর্মে স্বাগতম! প্রতিদিন অ্যাড দেখুন, বন্ধুকে রেফার করে বোনাস জিতুন এবং দ্রুত পেমেন্ট উপভোগ করুন।
+          </span>
+        </div>
+      </div>
+
+      <div class="px-4 pt-4 space-y-5">
+
+        <!-- Premium Upgrade Banner -->
+        <div onclick="switchTab('packages')" class="cursor-pointer rounded-3xl p-4 bg-gradient-to-r from-slate-950 via-teal-950 to-emerald-900 text-white flex items-center justify-between shadow-md relative overflow-hidden">
+          <div class="space-y-1 relative z-10">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">
+              VIP Membership
+            </span>
+            <h2 class="text-lg font-extrabold tracking-tight">UPGRADE PLAN</h2>
+            <p class="text-xs text-teal-100 max-w-[230px]">প্যাকেজ সক্রিয় করে দৈনিক অ্যাড আয় ও দ্রুত উত্তোলন সুবিধা চালু করুন</p>
+          </div>
+          <div class="text-5xl relative z-10">👑</div>
+        </div>
+
+        <!-- All Services Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">All Services</h3>
+            <span class="text-[11px] font-bold text-teal-700">Quick Access</span>
+          </div>
+          <div class="grid grid-cols-4 gap-3 text-center">
+            <button onclick="switchTab('ads')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-header text-white flex items-center justify-center text-xl shadow">📺</div>
+              <span class="text-xs font-bold text-slate-800">কাজ / অ্যাড</span>
+            </button>
+            <button onclick="switchTab('packages')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-header text-white flex items-center justify-center text-xl shadow">💎</div>
+              <span class="text-xs font-bold text-slate-800">প্যাকেজ</span>
+            </button>
+            <button onclick="openReferModal()" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-header text-white flex items-center justify-center text-xl shadow">🎁</div>
+              <span class="text-xs font-bold text-slate-800">রেফার</span>
+            </button>
+            <button onclick="switchTab('withdraw')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-header text-white flex items-center justify-center text-xl shadow">💸</div>
+              <span class="text-xs font-bold text-slate-800">উত্তোলন</span>
+            </button>
+
+            <button onclick="switchTab('deposit')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-btn text-white flex items-center justify-center text-xl shadow">➕</div>
+              <span class="text-xs font-bold text-slate-800">ডিপোজিট</span>
+            </button>
+            <button onclick="switchTab('history')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-btn text-white flex items-center justify-center text-xl shadow">📋</div>
+              <span class="text-xs font-bold text-slate-800">হিসাব</span>
+            </button>
+            <button onclick="switchTab('profile')" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl premium-btn text-white flex items-center justify-center text-xl shadow">👤</div>
+              <span class="text-xs font-bold text-slate-800">প্রোফাইল</span>
+            </button>
+            <button onclick="openAiSupport()" class="flex flex-col items-center gap-1.5">
+              <div class="w-14 h-14 rounded-2xl gold-btn text-slate-950 flex items-center justify-center text-xl shadow">🤖</div>
+              <span class="text-xs font-bold text-slate-800">AI সাপোর্ট</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Check-In Card -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-slate-900">📅 ডেইলি চেক-ইন বোনাস</h4>
+            <span id="checkin-day-badge" class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-extrabold">Day 1/7</span>
+          </div>
+          <div id="checkin-days-row" class="grid grid-cols-7 gap-1.5 text-center text-xs font-extrabold"></div>
+          <button id="btn-daily-checkin" onclick="claimDailyCheckin()" class="w-full py-2.5 rounded-xl premium-btn text-white text-xs font-extrabold shadow">
+            আজকের চেক-ইন বোনাস নিন
+          </button>
+        </div>
+
+        <!-- Trusted Partners -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-slate-900">বিশ্বস্ত পার্টনার</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">Verified Partners</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50">
+              <span class="inline-block px-2 py-0.5 rounded bg-teal-700 text-white text-[10px] font-extrabold">DBBL</span>
+              <p class="text-[11px] font-bold text-slate-700 mt-1.5">Dutch-Bangla</p>
+            </div>
+            <div class="p-2.5 rounded-2xl border border-orange-200 bg-orange-50/60">
+              <span class="inline-block px-2 py-0.5 rounded bg-orange-500 text-white text-[10px] font-extrabold">Daraz</span>
+              <p class="text-[11px] font-bold text-slate-700 mt-1.5">Daraz BD</p>
+            </div>
+            <div class="p-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/60">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold">Steadfast</span>
+              <p class="text-[11px] font-bold text-slate-700 mt-1.5">Steadfast</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continuous Live Transactions Feed -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-slate-900">⚡ লাইভ লেনদেন আপডেট</h4>
+            <span id="live-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+              <span>Live</span>
+            </span>
+          </div>
+          <div id="live-transactions-list" class="glass-card rounded-3xl divide-y divide-slate-100"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: PACKAGES -->
+    <div id="tab-packages" class="app-tab hidden">
+      <div class="premium-header text-white px-4 py-4 flex items-center justify-between">
+        <button onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-bold">←</button>
+        <h2 class="font-extrabold text-base">VIP প্যাকেজসমূহ</h2>
+        <span class="w-9"></span>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="premium-header text-white rounded-3xl p-4 flex items-center justify-between shadow-md">
+          <div>
+            <p class="text-xs text-teal-200">আপনার বর্তমান ব্যালেন্স</p>
+            <p id="pkg-bal" class="text-2xl font-extrabold mt-0.5">৳0.00</p>
+          </div>
+          <button onclick="switchTab('deposit')" class="px-4 py-2 rounded-xl gold-btn text-slate-950 text-xs font-extrabold shadow">
+            + Add Money
+          </button>
+        </div>
+
+        <div id="packages-container" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- TAB: DAILY ADS -->
+    <div id="tab-ads" class="app-tab hidden">
+      <div class="premium-header text-white px-4 py-4 flex items-center justify-between">
+        <button onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-bold">←</button>
+        <h2 class="font-extrabold text-base">দৈনিক অ্যাড ও কাজ</h2>
+        <span class="w-9"></span>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-500">সক্রিয় প্যাকেজ</p>
+            <p id="ads-pkg-title" class="text-base font-extrabold text-slate-900">কোনো প্যাকেজ নেই</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-500">আজকের অগ্রগতি</p>
+            <p id="ads-progress-label" class="text-sm font-extrabold text-emerald-700">0 / 0 সম্পন্ন</p>
+          </div>
+        </div>
+
+        <div id="ads-list-container" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- TAB: DEPOSIT -->
+    <div id="tab-deposit" class="app-tab hidden">
+      <div class="premium-header text-white px-4 py-4 flex items-center justify-between">
+        <button onclick="depositBackAction()" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-bold">←</button>
+        <h2 class="font-extrabold text-base">Add Money (ডিপোজিট)</h2>
+        <span id="dep-top-bal" class="px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold">৳0</span>
+      </div>
+
+      <div id="dep-step-one" class="p-4 space-y-4">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold text-slate-700">টাকার পরিমাণ লিখুন</label>
+            <span id="dep-min-note" class="text-[11px] font-bold text-teal-700">সর্বনিম্ন ৳500</span>
+          </div>
+          <input id="dep-input-amount" type="number" placeholder="যেমন: 500" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-lg font-extrabold focus:outline-none focus:border-teal-600" />
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="setDepositAmount(500)" class="py-2 rounded-xl bg-teal-50 text-xs font-extrabold text-teal-900">৳500</button>
+            <button type="button" onclick="setDepositAmount(1000)" class="py-2 rounded-xl bg-teal-50 text-xs font-extrabold text-teal-900">৳1,000</button>
+            <button type="button" onclick="setDepositAmount(2000)" class="py-2 rounded-xl bg-teal-50 text-xs font-extrabold text-teal-900">৳2,000</button>
+            <button type="button" onclick="setDepositAmount(5000)" class="py-2 rounded-xl bg-teal-50 text-xs font-extrabold text-teal-900">৳5,000</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl overflow-hidden">
+          <div class="bg-slate-900 text-white text-center py-2.5 font-extrabold text-sm">
+            মোবাইল ব্যাংকিং নির্বাচন করুন
+          </div>
+          <div class="p-4 grid grid-cols-3 gap-3">
+            <button type="button" onclick="selectDepositMethod('bKash', this)" class="dep-method-btn pay-choice selected border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center gap-1.5">
+              <span class="w-12 h-12 rounded-2xl bg-pink-600 text-white font-extrabold text-xs flex items-center justify-center shadow">bKash</span>
+              <span class="text-xs font-extrabold">বিকাশ</span>
+            </button>
+            <button type="button" onclick="selectDepositMethod('Nagad', this)" class="dep-method-btn pay-choice border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center gap-1.5">
+              <span class="w-12 h-12 rounded-2xl bg-orange-500 text-white font-extrabold text-xs flex items-center justify-center shadow">Nagad</span>
+              <span class="text-xs font-extrabold">নগদ</span>
+            </button>
+            <button type="button" onclick="selectDepositMethod('Rocket', this)" class="dep-method-btn pay-choice border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center gap-1.5">
+              <span class="w-12 h-12 rounded-2xl bg-purple-700 text-white font-extrabold text-xs flex items-center justify-center shadow">Rocket</span>
+              <span class="text-xs font-extrabold">রকেট</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" onclick="goToDepositStepTwo()" class="w-full py-3.5 rounded-2xl premium-btn text-white font-extrabold text-sm shadow-lg">
+          পরবর্তী ধাপে যান →
+        </button>
+      </div>
+
+      <div id="dep-step-two" class="hidden p-4">
+        <div id="dep-gateway-card" class="rounded-3xl p-5 text-white bg-gradient-to-b from-pink-600 to-rose-700 shadow-xl space-y-4">
+          <h3 class="text-center font-extrabold text-lg">ট্রানজেকশন আইডি দিন</h3>
+          <input id="dep-trx-box" type="text" placeholder="Transaction ID লিখুন" class="w-full px-4 py-3.5 rounded-2xl bg-white text-slate-900 text-center font-extrabold text-sm focus:outline-none shadow-inner" />
+
+          <ul class="space-y-3 text-xs leading-relaxed">
+            <li>• <strong id="dep-ussd-code">*247#</strong> ডায়াল করে অথবা <strong id="dep-method-name1">bKash</strong> অ্যাপে গিয়ে <strong>"Send Money"</strong> তে ক্লিক করুন।</li>
+            <li>
+              • প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুন:
+              <div class="mt-2 flex items-center justify-between bg-black/25 px-3.5 py-2.5 rounded-2xl border border-white/15">
+                <span id="dep-target-number" class="text-xl font-extrabold text-yellow-200 tracking-wider">01700000000</span>
+                <button type="button" onclick="copyGatewayNumber()" class="px-3.5 py-1.5 rounded-xl bg-black/45 hover:bg-black/60 text-white text-xs font-extrabold">
+                  📋 COPY
+                </button>
+              </div>
+            </li>
+            <li>• টাকার পরিমাণ: <strong id="dep-final-amount" class="text-yellow-200 text-base">৳500</strong></li>
+            <li>• নিশ্চিত করতে আপনার <strong id="dep-method-name2">bKash</strong> পিন দিন এবং উপরের বক্সে Transaction ID লিখে <strong>VERIFY</strong> চাপুন।</li>
+          </ul>
+
+          <button type="button" onclick="submitDepositOrder()" class="w-full py-3.5 rounded-2xl bg-slate-950 text-white font-extrabold text-sm tracking-wider shadow-lg">
+            VERIFY
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: WITHDRAW -->
+    <div id="tab-withdraw" class="app-tab hidden">
+      <div class="premium-header text-white px-4 py-4 flex items-center justify-between">
+        <button onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-bold">←</button>
+        <h2 class="font-extrabold text-base">টাকা উত্তোলন (Withdraw)</h2>
+        <span class="w-9"></span>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="premium-header text-white rounded-3xl p-4 flex items-center justify-between shadow-md">
+          <div>
+            <p class="text-xs text-teal-200">উত্তোলনযোগ্য ব্যালেন্স</p>
+            <p id="wd-bal" class="text-2xl font-extrabold mt-0.5">৳0.00</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl">👛</div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 text-xs text-slate-600 space-y-1.5">
+          <p class="font-extrabold text-slate-900">📢 উত্তোলনের নিয়মাবলি:</p>
+          <p>• সর্বনিম্ন উত্তোলন সীমা <strong id="wd-min-label">৳800</strong> টাকা।</p>
+          <p>• উত্তোলনের জন্য অ্যাকাউন্টে ডিপোজিট এবং প্যাকেজের নির্ধারিত দিন পূর্ণ থাকতে হবে।</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-4">
+          <p class="text-sm font-extrabold text-slate-900">পেমেন্ট মাধ্যম নির্বাচন করুন</p>
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" onclick="selectWithdrawMethod('bKash', this)" class="wd-method-btn pay-choice selected border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-xl bg-pink-600 text-white font-extrabold text-xs flex items-center justify-center">bKash</span>
+              <span class="text-xs font-extrabold">bKash</span>
+            </button>
+            <button type="button" onclick="selectWithdrawMethod('Rocket', this)" class="wd-method-btn pay-choice border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-xl bg-purple-700 text-white font-extrabold text-xs flex items-center justify-center">Rocket</span>
+              <span class="text-xs font-extrabold">Rocket</span>
+            </button>
+            <button type="button" onclick="selectWithdrawMethod('Nagad', this)" class="wd-method-btn pay-choice border-2 border-slate-200 rounded-2xl p-3 flex flex-col items-center gap-1">
+              <span class="w-10 h-10 rounded-xl bg-orange-500 text-white font-extrabold text-xs flex items-center justify-center">Nagad</span>
+              <span class="text-xs font-extrabold">Nagad</span>
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Personal মোবাইল ব্যাংকিং নম্বর</label>
+            <input id="wd-number" type="tel" placeholder="017XXXXXXXX" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-teal-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">উত্তোলনের পরিমাণ (টাকা)</label>
+            <input id="wd-amount" type="number" placeholder="সর্বনিম্ন 800" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-teal-600" />
+          </div>
+
+          <button type="button" onclick="submitWithdrawOrder()" class="w-full py-3.5 rounded-2xl premium-btn text-white font-extrabold text-sm shadow-lg">
+            উত্তোলন রিকোয়েস্ট পাঠান →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: HISTORY -->
+    <div id="tab-history" class="app-tab hidden">
+      <div class="premium-header text-white px-4 py-4 flex items-center justify-between">
+        <button onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center font-bold">←</button>
+        <h2 class="font-extrabold text-base">লেনদেনের হিসাব</h2>
+        <span class="w-9"></span>
+      </div>
+      <div id="history-container" class="p-4 space-y-2.5"></div>
+    </div>
+
+    <!-- TAB: PROFILE -->
+    <div id="tab-profile" class="app-tab hidden">
+      <div class="premium-header text-white pt-5 pb-14 px-4 text-center">
+        <h2 class="font-extrabold text-base">আমার প্রিমিয়াম প্রোফাইল</h2>
+      </div>
+
+      <div class="px-4 -mt-9 space-y-4">
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div id="prof-avatar" class="w-14 h-14 rounded-2xl premium-header text-amber-300 font-extrabold text-xl flex items-center justify-center shadow">
+              W
+            </div>
+            <div>
+              <h3 id="prof-name" class="font-extrabold text-base text-slate-900">Member</h3>
+              <p id="prof-email" class="text-[11px] text-slate-500">user@gmail.com</p>
+              <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                <span id="prof-uid-tag" class="px-2 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-extrabold">ID: WJ00000</span>
+                <span id="prof-rank-tag" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Starter Member</span>
+              </div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold border border-emerald-200">
+            ● Active
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="glass-card p-3 rounded-2xl">
+            <p class="text-[11px] text-slate-500">মূল ব্যালেন্স</p>
+            <p id="prof-bal" class="text-sm font-extrabold text-teal-800 mt-1">৳0.00</p>
+          </div>
+          <div class="glass-card p-3 rounded-2xl">
+            <p class="text-[11px] text-slate-500">মোট ডিপোজিট</p>
+            <p id="prof-dep" class="text-sm font-extrabold text-emerald-600 mt-1">৳0</p>
+          </div>
+          <div class="glass-card p-3 rounded-2xl">
+            <p class="text-[11px] text-slate-500">মোট উত্তোলন</p>
+            <p id="prof-wd" class="text-sm font-extrabold text-rose-600 mt-1">৳0</p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl p-4 bg-gradient-to-r from-slate-950 to-teal-900 text-white space-y-3 shadow-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-amber-300 font-extrabold">Affiliate & Refer Wallet</p>
+              <p class="text-sm font-extrabold mt-0.5">প্রতি সফল রেফারে <span id="prof-refer-rate">৳100</span> বোনাস</p>
+            </div>
+            <button onclick="openReferModal()" class="px-3.5 py-2 rounded-xl gold-btn text-slate-950 text-xs font-extrabold shadow">
+              রেফার কার্ড
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+            <div class="bg-white/10 rounded-2xl p-2.5">
+              <p class="text-teal-200 text-[11px]">মোট রেফার</p>
+              <p id="prof-refer-count" class="font-extrabold text-sm mt-0.5">0 জন</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2.5">
+              <p class="text-teal-200 text-[11px]">রেফার থেকে আয়</p>
+              <p id="prof-refer-earned" class="font-extrabold text-sm text-amber-300 mt-0.5">৳0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl divide-y divide-slate-100 text-sm">
+          <div class="p-3.5 flex items-center justify-between">
+            <span class="font-bold text-slate-700">💎 সক্রিয় প্যাকেজ</span>
+            <span id="prof-pkg-name" class="font-extrabold text-teal-800 text-xs">কোনো প্যাকেজ নেই</span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span class="font-bold text-slate-700">📺 আজকের অ্যাড</span>
+            <span id="prof-ads-stat" class="font-extrabold text-emerald-700 text-xs">0 / 0</span>
+          </div>
+          <button onclick="switchTab('history')" class="w-full p-3.5 flex items-center justify-between text-left">
+            <span class="font-bold text-slate-700">📋 লেনদেনের ইতিহাস</span>
+            <span class="text-slate-400">›</span>
+          </button>
+          <button onclick="openAiSupport()" class="w-full p-3.5 flex items-center justify-between text-left">
+            <span class="font-bold text-slate-700">🤖 AI সাপোর্ট সেন্টার</span>
+            <span class="text-slate-400">›</span>
+          </button>
+        </div>
+
+        <button onclick="logoutUser()" class="w-full py-3.5 rounded-2xl bg-white border border-rose-200 text-rose-600 font-extrabold text-sm">
+          ↪ অ্যাকাউন্ট লগআউট
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-2 grid grid-cols-5 text-center z-30">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn text-teal-700 flex flex-col items-center gap-0.5 text-[11px] font-extrabold">
+        <span class="text-lg">🏠</span>
+        <span>Home</span>
+      </button>
+      <button onclick="switchTab('ads')" data-tab="ads" class="nav-btn text-slate-500 flex flex-col items-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg">📺</span>
+        <span>অ্যাড</span>
+      </button>
+      <button onclick="switchTab('deposit')" data-tab="deposit" class="nav-btn text-slate-500 flex flex-col items-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg">➕</span>
+        <span>Add Money</span>
+      </button>
+      <button onclick="switchTab('packages')" data-tab="packages" class="nav-btn text-slate-500 flex flex-col items-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg">💎</span>
+        <span>প্যাকেজ</span>
+      </button>
+      <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn text-slate-500 flex flex-col items-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg">👤</span>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 3: PREMIUM SMOOTH POPUP MODAL                                     -->
+  <!-- ========================================================================= -->
+  <div id="premium-popup" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[3px] flex items-center justify-center p-5">
+    <div class="popup-smooth w-full max-w-[360px] rounded-3xl bg-white p-6 text-center shadow-2xl border border-slate-100 space-y-4">
+      <div id="popup-icon-wrap" class="mx-auto w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-extrabold shadow-xs">
+        ✓
+      </div>
+      <div class="space-y-1">
+        <h3 id="popup-title" class="text-lg font-extrabold text-slate-900">সফল হয়েছে</h3>
+        <p id="popup-message" class="text-xs text-slate-600 leading-relaxed">আপনার কাজটি সফলভাবে সম্পন্ন হয়েছে।</p>
+      </div>
+      <button type="button" onclick="closePremiumPopup()" class="w-full py-3 rounded-2xl premium-btn text-white font-extrabold text-xs tracking-wide shadow">
+        ঠিক আছে (OK)
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 4: REFER & EARN MODAL                                             -->
+  <!-- ========================================================================= -->
+  <div id="refer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[3px] flex items-center justify-center p-4">
+    <div class="popup-smooth w-full max-w-[380px] rounded-3xl bg-white overflow-hidden shadow-2xl">
+      <div class="premium-header text-white p-5 relative">
+        <button onclick="closeReferModal()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm font-bold absolute top-4 right-4">✕</button>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">
+          Refer & Earn Program
+        </span>
+        <h3 class="text-lg font-extrabold mt-2">বন্ধুকে আমন্ত্রণ জানান</h3>
+        <p id="refer-modal-desc" class="text-xs text-teal-200 mt-0.5">আপনার রেফার কোড ব্যবহার করে নতুন বন্ধু অ্যাকাউন্ট খুললেই পাবেন ৳100 বোনাস!</p>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-extrabold text-slate-500 uppercase">আপনার রেফার কোড</p>
+            <p id="refer-code-text" class="text-lg font-extrabold text-slate-950 tracking-wider mt-0.5">WJ00000</p>
+          </div>
+          <button type="button" onclick="copyUserReferCode()" class="px-4 py-2 rounded-xl premium-btn text-white text-xs font-extrabold shadow">
+            কপি করুন
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-center text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+            <p class="text-slate-500">সফল রেফার</p>
+            <p id="modal-ref-count" class="text-base font-extrabold text-slate-900 mt-0.5">0 জন</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <p class="text-emerald-700">মোট রেফার বোনাস</p>
+            <p id="modal-ref-earned" class="text-base font-extrabold text-emerald-700 mt-0.5">৳0</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="closeReferModal()" class="w-full py-2.5 rounded-2xl border border-slate-200 text-slate-700 font-extrabold text-xs">
+          বন্ধ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 5: HYPER SMART "AI সাপোর্ট" DRAWER                                 -->
+  <!-- ========================================================================= -->
+  <div id="ai-support-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[3px] flex items-end justify-center">
+    <div class="popup-smooth w-full max-w-[480px] bg-white rounded-t-3xl overflow-hidden shadow-2xl border-t border-slate-200">
+      <div class="premium-header text-white px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl gold-btn text-slate-950 font-extrabold flex items-center justify-center text-base shadow">
+            ✦
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 class="font-extrabold text-sm">AI সাপোর্ট</h3>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-amber-300">Hyper Smart</span>
+            </div>
+            <p class="text-[11px] text-teal-200">অ্যাপের A-Z গাইড ও তাৎক্ষণিক সমাধান</p>
+          </div>
+        </div>
+        <button onclick="closeAiSupport()" class="w-8 h-8 rounded-full bg-white/15 text-white text-sm font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="px-3 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 flex gap-1.5 overflow-x-auto text-[11px]">
+        <button type="button" onclick="quickAiPrompt('এটা কে বানিয়েছে?')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 font-bold shrink-0">কে বানিয়েছে?</button>
+        <button type="button" onclick="quickAiPrompt('কাজ কীভাবে শুরু করব?')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 font-bold shrink-0">কাজ কীভাবে হয়?</button>
+        <button type="button" onclick="quickAiPrompt('টাকা অ্যাড করব কীভাবে?')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 font-bold shrink-0">ডিপোজিট নিয়ম</button>
+        <button type="button" onclick="quickAiPrompt('উইথড্র করব কীভাবে?')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 font-bold shrink-0">উইথড্র নিয়ম</button>
+        <button type="button" onclick="quickAiPrompt('রেফার বোনাস কত?')" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-800 font-bold shrink-0">রেফার বোনাস</button>
+      </div>
+
+      <div id="ai-chat-feed" class="p-4 h-72 overflow-y-auto space-y-3 bg-gradient-to-b from-slate-50 to-teal-50/30 text-xs"></div>
+
+      <div class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="ai-user-input" type="text" placeholder="আপনার যেকোনো প্রশ্ন লিখুন..." class="flex-1 px-3.5 py-2.5 rounded-2xl border border-slate-300 text-xs focus:outline-none focus:border-teal-600" onkeydown="if(event.key==='Enter') sendAiQuestion()" />
+        <button type="button" onclick="sendAiQuestion()" class="px-4 py-2.5 rounded-2xl premium-btn text-white text-xs font-extrabold shadow">পাঠান</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Firebase Compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCMeVYyN6ycdvZLaYFbGhIhz_2Q5E7JP9E",
+    authDomain: "work-job-c5787.firebaseapp.com",
+    databaseURL: "https://work-job-c5787-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "work-job-c5787",
+    storageBucket: "work-job-c5787.firebasestorage.app",
+    messagingSenderId: "478012920911",
+    appId: "1:478012920911:web:3e362b8533183e10ddc63a",
+    measurementId: "G-KLK6STNH9K"
+  };
+
+  const DEFAULT_APP_DATA = {
+    settings: {
+      notice: "WORK JOB প্ল্যাটফর্মে স্বাগতম! Google বা ইমেইলে লগইন বোনাস ৳100, প্রতি সফল রেফারে ৳100 বোনাস এবং সর্বনিম্ন উত্তোলন ৳800।",
+      loginBonus: 100,
+      referEnabled: true,
+      referBonus: 100,
+      dailyCheckinBonus: 15,
+      minDeposit: 500,
+      minWithdraw: 800,
+      adReward: 100,
+      liveFeedEnabled: true,
+      paymentNumbers: {
+        bkash: "01700000000",
+        nagad: "01800000000",
+        rocket: "01900000000"
+      },
+      adLinks: [
+        "https://example.com/ad-1",
+        "https://example.com/ad-2",
+        "https://example.com/ad-3",
+        "https://example.com/ad-4",
+        "https://example.com/ad-5",
+        "https://example.com/ad-6"
+      ]
+    },
+    packages: [
+      { id: "pkg-500", name: "Starter 500", price: 500, dailyAds: 3, adReward: 100, withdrawEveryDays: 2, validityDays: 30 },
+      { id: "pkg-1000", name: "Growth 1000", price: 1000, dailyAds: 6, adReward: 100, withdrawEveryDays: 2, validityDays: 45 },
+      { id: "pkg-2000", name: "Pro 2000", price: 2000, dailyAds: 10, adReward: 100, withdrawEveryDays: 1, validityDays: 60 },
+      { id: "pkg-5000", name: "VIP 5000", price: 5000, dailyAds: 18, adReward: 100, withdrawEveryDays: 1, validityDays: 90 }
+    ],
+    users: {},
+    requests: {}
+  };
+
+  const EN_FIRST_NAMES = [
+    "Arian", "Tanvir", "Rafiul", "Sajid", "Nafis", "Tariqul", "Mehedi", "Shakil", "Rakib", "Fahim",
+    "Zahid", "Sabbir", "Hasib", "Nayeem", "Imran", "Farhan", "Mahmud", "Asif", "Saiful", "Ashik",
+    "Ariful", "Mizanur", "Rubel", "Sohel", "Jubayer", "Sadman", "Rayhan", "Masud", "Kamrul", "Shihab",
+    "Nusrat", "Sadia", "Tanjila", "Farhana", "Sumaiya", "Mithila", "Jannat", "Tasnim", "Maliha", "Mehjabin",
+    "Nadia", "Raisa", "Sonia", "Lamia", "Fariha", "Sabina", "Sharmin", "Roksana", "Priyanka", "Anika",
+    "Alex", "Daniel", "Liam", "Noah", "Ethan", "Lucas", "Mason", "Logan", "Ryan", "Kevin"
+  ];
+  const EN_LAST_NAMES = [
+    "Islam", "Hasan", "Ahmed", "Hossain", "Rahman", "Khan", "Chowdhury", "Mahmud", "Sarkar", "Uddin",
+    "Akter", "Jahan", "Sultana", "Begum", "Khatun", "Tabassum", "Afrin", "Yasmin", "Parvin", "Roy",
+    "Das", "Saha", "Kabir", "Talukder", "Bhuiyan", "Miah", "Sheikh", "Patwary", "Sikder", "Mollah"
+  ];
+  const BN_FIRST_NAMES = [
+    "রাহুল", "তানভীর", "মেহেদী", "সাজিদ", "আরিফুল", "রাকিবুল", "সাব্বির", "নাঈম", "মাহমুদুল", "ফয়সাল",
+    "নুসরাত", "সাদিয়া", "তাসনিম", "সুমাইয়া", "মিথিলা", "জান্নাতুল", "ফারজানা", "মালিহা", "শারমিন", "রাইসা"
+  ];
+  const BN_LAST_NAMES = [
+    "হাসান", "ইসলাম", "আহমেদ", "হোসেন", "রহমান", "খান", "চৌধুরী", "আক্তার", "জাহান", "সুলতানা"
+  ];
+
+  function createRandomMemberName() {
+    if (Math.random() < 0.72) {
+      const f = EN_FIRST_NAMES[Math.floor(Math.random() * EN_FIRST_NAMES.length)];
+      const l = EN_LAST_NAMES[Math.floor(Math.random() * EN_LAST_NAMES.length)];
+      return `${f} ${l}`;
+    } else {
+      const f = BN_FIRST_NAMES[Math.floor(Math.random() * BN_FIRST_NAMES.length)];
+      const l = BN_LAST_NAMES[Math.floor(Math.random() * BN_LAST_NAMES.length)];
+      return `${f} ${l}`;
+    }
+  }
+
+  const FEED_EVENTS = [
+    { label: "ডিপোজিট (bKash)", type: "in", amounts: [500, 1000, 2000, 5000] },
+    { label: "ডিপোজিট (Nagad)", type: "in", amounts: [500, 1000, 1500, 3000] },
+    { label: "ডিপোজিট (Rocket)", type: "in", amounts: [500, 1000, 2000] },
+    { label: "উত্তোলন (bKash)", type: "out", amounts: [800, 1200, 1800, 2500] },
+    { label: "উত্তোলন (Nagad)", type: "out", amounts: [800, 1000, 1500, 3000] },
+    { label: "রেফার বোনাস", type: "in", amounts: [100, 200] }
+  ];
+
+  let appState = JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
+  let db = null;
+  let auth = null;
+  let activeUserKey = sessionStorage.getItem("wj_user_key") || null;
+  let selectedDepMethod = "bKash";
+  let currentDepAmount = 0;
+  let selectedWdMethod = "bKash";
+  let liveFeedRows = [];
+
+  function showPremiumPopup(type, title, message) {
+    const iconWrap = document.getElementById("popup-icon-wrap");
+    if (type === "error") {
+      iconWrap.className = "mx-auto w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-extrabold";
+      iconWrap.textContent = "✕";
+    } else if (type === "warn") {
+      iconWrap.className = "mx-auto w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-extrabold";
+      iconWrap.textContent = "!";
+    } else {
+      iconWrap.className = "mx-auto w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-extrabold";
+      iconWrap.textContent = "✓";
+    }
+    document.getElementById("popup-title").textContent = title;
+    document.getElementById("popup-message").textContent = message;
+    document.getElementById("premium-popup").classList.remove("hidden");
+  }
+
+  function closePremiumPopup() {
+    document.getElementById("premium-popup").classList.add("hidden");
+  }
+
+  function initApp() {
+    for (let i = 0; i < 5; i++) {
+      liveFeedRows.push(buildLiveFeedRow(i === 0 ? "এইমাত্র" : `${i * 3} সেকেন্ড আগে`));
+    }
+
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      db = firebase.database();
+      auth = firebase.auth();
+
+      db.ref("workjob_system").on("value", (snap) => {
+        const remote = snap.val();
+        if (remote) {
+          appState = {
+            ...DEFAULT_APP_DATA,
+            ...remote,
+            settings: {
+              ...DEFAULT_APP_DATA.settings,
+              ...(remote.settings || {}),
+              paymentNumbers: {
+                ...DEFAULT_APP_DATA.settings.paymentNumbers,
+                ...((remote.settings && remote.settings.paymentNumbers) || {})
+              },
+              adLinks: Array.isArray(remote.settings?.adLinks)
+                ? remote.settings.adLinks
+                : DEFAULT_APP_DATA.settings.adLinks
+            },
+            packages: Array.isArray(remote.packages) ? remote.packages : DEFAULT_APP_DATA.packages
+          };
+        } else {
+          db.ref("workjob_system").set(DEFAULT_APP_DATA);
+        }
+        renderUI();
+      });
+
+      auth.onAuthStateChanged((fbUser) => {
+        if (fbUser) {
+          const uKey = emailToKey(fbUser.email || fbUser.uid);
+          activeUserKey = uKey;
+          sessionStorage.setItem("wj_user_key", uKey);
+          ensureUserProfileInDb(fbUser, uKey);
+        }
+      });
+    } catch (err) {
+      console.error("Firebase Init:", err);
+    }
+
+    renderUI();
+    runContinuousLiveFeed();
+  }
+
+  function emailToKey(email) {
+    return String(email).toLowerCase().replace(/[^a-z0-9]/g, "_");
+  }
+
+  function writeDbPath(path, val) {
+    if (db) {
+      return db.ref("workjob_system/" + path).set(val);
+    }
+    return Promise.resolve();
+  }
+
+  function ensureUserProfileInDb(fbUser, uKey, customName = "", referCodeUsed = "") {
+    if (!db) return;
+    const userRef = db.ref("workjob_system/users/" + uKey);
+    userRef.once("value").then((snap) => {
+      if (!snap.exists()) {
+        const bonus = Number(appState.settings?.loginBonus ?? 100);
+        const uid = "WJ" + String(Math.floor(10000 + Math.random() * 89999));
+        const displayName = customName || fbUser.displayName || (fbUser.email ? fbUser.email.split("@")[0] : "Member");
+
+        const profile = {
+          userKey: uKey,
+          uid,
+          name: displayName,
+          email: fbUser.email || "",
+          balance: bonus,
+          deposited: 0,
+          withdrawn: 0,
+          referCount: 0,
+          referEarned: 0,
+          referredBy: "",
+          activePackageId: null,
+          activePackageName: "কোনো প্যাকেজ নেই",
+          packageActivatedAt: null,
+          withdrawEveryDays: 0,
+          dailyAdsLimit: 0,
+          adReward: Number(appState.settings?.adReward ?? 100),
+          adsCompletedToday: 0,
+          lastAdDate: "",
+          checkinStreak: 0,
+          lastCheckinDate: "",
+          blocked: false
+        };
+
+        const cleanRef = (referCodeUsed || sessionStorage.getItem("wj_pending_ref") || "").trim().toUpperCase();
+        sessionStorage.removeItem("wj_pending_ref");
+
+        if (cleanRef && appState.settings?.referEnabled !== false) {
+          const allUsers = Object.values(appState.users || {});
+          const inviter = allUsers.find((x) => String(x.uid).toUpperCase() === cleanRef);
+          if (inviter && inviter.userKey !== uKey) {
+            const refBonus = Number(appState.settings?.referBonus ?? 100);
+            profile.referredBy = inviter.uid;
+            db.ref("workjob_system/users/" + inviter.userKey).update({
+              balance: Number(inviter.balance || 0) + refBonus,
+              referCount: Number(inviter.referCount || 0) + 1,
+              referEarned: Number(inviter.referEarned || 0) + refBonus
+            });
+          }
+        }
+
+        userRef.set(profile).then(() => {
+          showPremiumPopup("success", "স্বাগতম WORK JOB-এ!", `আপনার অ্যাকাউন্ট তৈরি হয়েছে এবং ৳${bonus} ওয়েলকাম বোনাস যুক্ত হয়েছে।`);
+        });
+      }
+    });
+  }
+
+  function switchAuthTab(mode) {
+    document.getElementById("box-login").classList.toggle("hidden", mode !== "login");
+    document.getElementById("box-register").classList.toggle("hidden", mode !== "register");
+    document.getElementById("box-reset").classList.toggle("hidden", mode !== "reset");
+
+    const pLog = document.getElementById("pill-login");
+    const pReg = document.getElementById("pill-register");
+    if (mode === "register") {
+      pReg.className = "py-2.5 rounded-xl bg-white text-teal-900 shadow-xs transition";
+      pLog.className = "py-2.5 rounded-xl text-slate-500 transition";
+    } else {
+      pLog.className = "py-2.5 rounded-xl bg-white text-teal-900 shadow-xs transition";
+      pReg.className = "py-2.5 rounded-xl text-slate-500 transition";
+    }
+  }
+
+  function togglePassEye(inputId) {
+    const el = document.getElementById(inputId);
+    el.type = el.type === "password" ? "text" : "password";
+  }
+
+  function signInWithGoogleAccount() {
+    if (!auth) {
+      showPremiumPopup("error", "সিস্টেম ত্রুটি", "Firebase Authentication লোড হয়নি।");
+      return;
+    }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider)
+      .then((res) => {
+        const uKey = emailToKey(res.user.email || res.user.uid);
+        activeUserKey = uKey;
+        sessionStorage.setItem("wj_user_key", uKey);
+        ensureUserProfileInDb(res.user, uKey);
+      })
+      .catch((err) => {
+        showPremiumPopup("warn", "Google লগইন সম্পন্ন হয়নি", err.message || "আবার চেষ্টা করুন অথবা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।");
+      });
+  }
+
+  function loginWithEmail() {
+    const email = document.getElementById("login-email").value.trim();
+    const pass = document.getElementById("login-pass").value.trim();
+    if (!email || !pass) {
+      showPremiumPopup("warn", "তথ্য অসম্পূর্ণ", "অনুগ্রহ করে আপনার সঠিক ইমেইল এবং পাসওয়ার্ড লিখুন।");
+      return;
+    }
+    auth.signInWithEmailAndPassword(email, pass)
+      .then((res) => {
+        const uKey = emailToKey(res.user.email);
+        activeUserKey = uKey;
+        sessionStorage.setItem("wj_user_key", uKey);
+        showPremiumPopup("success", "লগইন সফল হয়েছে", "আপনার ড্যাশবোর্ডে স্বাগতম!");
+      })
+      .catch(() => {
+        showPremiumPopup("error", "লগইন ব্যর্থ হয়েছে", "ইমেইল অথবা পাসওয়ার্ডটি সঠিক নয়। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।");
+      });
+  }
+
+  function registerWithEmail() {
+    const name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const pass = document.getElementById("reg-pass").value.trim();
+    const refCode = document.getElementById("reg-refer").value.trim();
+
+    if (!name || !email || pass.length < 6) {
+      showPremiumPopup("warn", "তথ্য যাচাই করুন", "পূর্ণ নাম, সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");
+      return;
+    }
+
+    if (refCode) {
+      sessionStorage.setItem("wj_pending_ref", refCode);
+    }
+
+    auth.createUserWithEmailAndPassword(email, pass)
+      .then((res) => {
+        res.user.updateProfile({ displayName: name }).catch(() => {});
+        const uKey = emailToKey(res.user.email);
+        activeUserKey = uKey;
+        sessionStorage.setItem("wj_user_key", uKey);
+        ensureUserProfileInDb(res.user, uKey, name, refCode);
+      })
+      .catch((err) => {
+        showPremiumPopup("error", "অ্যাকাউন্ট তৈরি হয়নি", err.message || "এই ইমেইলটি আগে থেকেই ব্যবহৃত হতে পারে।");
+      });
+  }
+
+  function sendEmailPasswordReset() {
+    const email = document.getElementById("reset-email").value.trim();
+    if (!email) {
+      showPremiumPopup("warn", "ইমেইল লিখুন", "পাসওয়ার্ড রিসেট করতে আপনার ইমেইল অ্যাড্রেস দিন।");
+      return;
+    }
+    auth.sendPasswordResetEmail(email)
+      .then(() => {
+        showPremiumPopup("success", "রিসেট লিংক পাঠানো হয়েছে", `${email} ইনবক্সে (বা Spam ফোল্ডারে) পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।`);
+        switchAuthTab("login");
+      })
+      .catch((err) => {
+        showPremiumPopup("error", "পাঠানো সম্ভব হয়নি", err.message || "সঠিক ইমেইল দিন।");
+      });
+  }
+
+  function logoutUser() {
+    if (auth) auth.signOut().catch(() => {});
+    activeUserKey = null;
+    sessionStorage.removeItem("wj_user_key");
+    renderUI();
+  }
+
+  function getMe() {
+    if (!activeUserKey) return null;
+    return (appState.users || {})[activeUserKey] || null;
+  }
+
+  function buildLiveFeedRow(agoText = "এইমাত্র") {
+    const name = createRandomMemberName();
+    const ev = FEED_EVENTS[Math.floor(Math.random() * FEED_EVENTS.length)];
+    const amount = ev.amounts[Math.floor(Math.random() * ev.amounts.length)];
+    const idTail = Math.floor(10 + Math.random() * 89);
+    return {
+      name,
+      label: ev.label,
+      type: ev.type,
+      amount,
+      uidMask: `WJ***${idTail}`,
+      ago: agoText
+    };
+  }
+
+  function runContinuousLiveFeed() {
+    const intervals = [1000, 2000, 5000, 10000, 15000];
+    function tick() {
+      const nextWait = intervals[Math.floor(Math.random() * intervals.length)];
+      setTimeout(() => {
+        if (appState.settings?.liveFeedEnabled !== false) {
+          const fresh = buildLiveFeedRow("এইমাত্র");
+          liveFeedRows = [fresh, ...liveFeedRows].slice(0, 6).map((item, i) => ({
+            ...item,
+            ago: i === 0 ? "এইমাত্র" : `${i * 3} সেকেন্ড আগে`
+          }));
+          renderLiveFeedRows();
+        }
+        tick();
+      }, nextWait);
+    }
+    tick();
+  }
+
+  function renderLiveFeedRows() {
+    const box = document.getElementById("live-transactions-list");
+    if (!box) return;
+    box.innerHTML = liveFeedRows.map((r) => `
+      <div class="p-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-2xl bg-slate-900 text-amber-300 font-extrabold text-xs flex items-center justify-center">
+            ${(r.name || "M")[0]}
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-slate-900">
+              ${r.name}
+              <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] ${
+                r.type === "out" ? "bg-rose-50 text-rose-600" : "bg-teal-50 text-teal-700"
+              }">${r.label}</span>
+            </p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${r.uidMask} • ${r.ago}</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-xs font-extrabold ${r.type === "out" ? "text-rose-600" : "text-emerald-600"}">
+            ${r.type === "out" ? "-" : "+"}৳${Number(r.amount).toLocaleString("en-BD")}
+          </p>
+          <p class="text-[10px] text-slate-400">সম্পন্ন</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".app-tab").forEach((el) => el.classList.add("hidden"));
+    document.getElementById("tab-" + tab)?.classList.remove("hidden");
+
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      const active = b.getAttribute("data-tab") === tab;
+      b.classList.toggle("text-teal-700", active);
+      b.classList.toggle("font-extrabold", active);
+      b.classList.toggle("text-slate-500", !active);
+      b.classList.toggle("font-bold", !active);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function revealBalance() {
+    const me = getMe();
+    if (!me) return;
+    const pill = document.getElementById("home-bal-pill");
+    pill.textContent = "৳" + Number(me.balance || 0).toFixed(2);
+    setTimeout(() => {
+      pill.textContent = "Tap for Balance";
+    }, 3500);
+  }
+
+  function claimDailyCheckin() {
+    const me = getMe();
+    if (!me) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (me.lastCheckinDate === today) {
+      showPremiumPopup("warn", "আজকের চেক-ইন সম্পন্ন", "আপনি আজকের ডেইলি চেক-ইন বোনাস ইতিমধ্যে সংগ্রহ করেছেন।");
+      return;
+    }
+    const bonus = Number(appState.settings?.dailyCheckinBonus ?? 15);
+    const nextStreak = (Number(me.checkinStreak || 0) % 7) + 1;
+    writeDbPath("users/" + me.userKey, {
+      ...me,
+      balance: Number(me.balance || 0) + bonus,
+      checkinStreak: nextStreak,
+      lastCheckinDate: today
+    }).then(() => {
+      showPremiumPopup("success", `Day ${nextStreak} চেক-ইন বোনাস!`, `আপনার মূল ব্যালেন্সে +৳${bonus} যুক্ত করা হয়েছে।`);
+    });
+  }
+
+  function buyVipPackage(pkgId) {
+    const me = getMe();
+    if (!me) return;
+    const pkg = (appState.packages || []).find((p) => p.id === pkgId);
+    if (!pkg) return;
+
+    if (Number(me.balance || 0) < Number(pkg.price)) {
+      showPremiumPopup("warn", "পর্যাপ্ত ব্যালেন্স নেই", `"${pkg.name}" (৳${pkg.price}) কিনতে আগে ডিপোজিট করুন।`);
+      switchTab("deposit");
+      return;
+    }
+
+    writeDbPath("users/" + me.userKey, {
+      ...me,
+      balance: Number(me.balance) - Number(pkg.price),
+      activePackageId: pkg.id,
+      activePackageName: `${pkg.name} (৳${pkg.price})`,
+      packageActivatedAt: Date.now(),
+      withdrawEveryDays: Number(pkg.withdrawEveryDays || 2),
+      dailyAdsLimit: Number(pkg.dailyAds || 3),
+      adReward: Number(pkg.adReward || 100),
+      adsCompletedToday: 0
+    }).then(() => {
+      showPremiumPopup("success", "প্যাকেজ সক্রিয় হয়েছে!", `${pkg.name} চালু হয়েছে। প্রতিদিন ${pkg.dailyAds}টি অ্যাড দেখে আয় করুন।`);
+    });
+  }
+
+  function completeAdTask(slot) {
+    const me = getMe();
+    if (!me) return;
+    if (!me.activePackageId || Number(me.dailyAdsLimit || 0) <= 0) {
+      showPremiumPopup("warn", "প্যাকেজ প্রয়োজন", "অ্যাড দেখে আয় করতে আগে যেকোনো একটি VIP প্যাকেজ সক্রিয় করুন।");
+      switchTab("packages");
+      return;
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const done = me.lastAdDate === today ? Number(me.adsCompletedToday || 0) : 0;
+    if (done >= Number(me.dailyAdsLimit)) {
+      showPremiumPopup("warn", "আজকের কোটা পূর্ণ", "আজকের নির্ধারিত সব অ্যাড দেখা সম্পন্ন হয়েছে।");
+      return;
+    }
+
+    const links = appState.settings?.adLinks || DEFAULT_APP_DATA.settings.adLinks;
+    const url = links[(slot - 1) % links.length];
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
+
+    const reward = Number(me.adReward || appState.settings?.adReward || 100);
+    writeDbPath("users/" + me.userKey, {
+      ...me,
+      lastAdDate: today,
+      adsCompletedToday: done + 1,
+      balance: Number(me.balance || 0) + reward
+    }).then(() => {
+      showPremiumPopup("success", `অ্যাড #${slot} সম্পন্ন!`, `আপনার ব্যালেন্সে +৳${reward} যুক্ত হয়েছে।`);
+    });
+  }
+
+  function setDepositAmount(val) {
+    document.getElementById("dep-input-amount").value = val;
+  }
+
+  function selectDepositMethod(method, btn) {
+    selectedDepMethod = method;
+    document.querySelectorAll(".dep-method-btn").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+  }
+
+  function depositBackAction() {
+    const step2Visible = !document.getElementById("dep-step-two").classList.contains("hidden");
+    if (step2Visible) {
+      document.getElementById("dep-step-two").classList.add("hidden");
+      document.getElementById("dep-step-one").classList.remove("hidden");
+    } else {
+      switchTab("home");
+    }
+  }
+
+  function goToDepositStepTwo() {
+    const amt = Number(document.getElementById("dep-input-amount").value);
+    const minDep = Number(appState.settings?.minDeposit ?? 500);
+    if (!amt || amt < minDep) {
+      showPremiumPopup("warn", "সর্বনিম্ন ডিপোজিট সীমা", `অনুগ্রহ করে অন্তত ৳${minDep} টাকা লিখুন।`);
+      return;
+    }
+    currentDepAmount = amt;
+
+    const nums = appState.settings?.paymentNumbers || {};
+    const targetNum = selectedDepMethod === "bKash" ? nums.bkash : selectedDepMethod === "Nagad" ? nums.nagad : nums.rocket;
+    const ussd = selectedDepMethod === "bKash" ? "*247#" : selectedDepMethod === "Nagad" ? "*167#" : "*322#";
+
+    document.getElementById("dep-gateway-card").className = selectedDepMethod === "bKash"
+      ? "rounded-3xl p-5 text-white bg-gradient-to-b from-pink-600 to-rose-700 shadow-xl space-y-4"
+      : selectedDepMethod === "Nagad"
+        ? "rounded-3xl p-5 text-white bg-gradient-to-b from-amber-500 to-orange-600 shadow-xl space-y-4"
+        : "rounded-3xl p-5 text-white bg-gradient-to-b from-purple-700 to-indigo-900 shadow-xl space-y-4";
+
+    document.getElementById("dep-ussd-code").textContent = ussd;
+    document.getElementById("dep-method-name1").textContent = selectedDepMethod;
+    document.getElementById("dep-method-name2").textContent = selectedDepMethod;
+    document.getElementById("dep-target-number").textContent = targetNum || "01700000000";
+    document.getElementById("dep-final-amount").textContent = "৳" + amt;
+
+    document.getElementById("dep-step-one").classList.add("hidden");
+    document.getElementById("dep-step-two").classList.remove("hidden");
+  }
+
+  function copyGatewayNumber() {
+    const num = document.getElementById("dep-target-number").textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
+    showPremiumPopup("success", "নম্বর কপি হয়েছে", `${selectedDepMethod} নম্বর (${num}) ক্লিপবোর্ডে কপি করা হয়েছে।`);
+  }
+
+  function submitDepositOrder() {
+    const me = getMe();
+    if (!me) return;
+    const trx = document.getElementById("dep-trx-box").value.trim();
+    if (!trx) {
+      showPremiumPopup("warn", "Transaction ID দিন", "পেমেন্ট সম্পন্ন করার পর সঠিক Transaction ID লিখুন।");
+      return;
+    }
+
+    const reqId = "REQ-" + Date.now();
+    writeDbPath("requests/" + reqId, {
+      id: reqId,
+      userKey: me.userKey,
+      userUid: me.uid,
+      userName: me.name,
+      userEmail: me.email || "",
+      type: "deposit",
+      method: selectedDepMethod,
+      amount: currentDepAmount,
+      ref: trx,
+      status: "Pending",
+      createdAt: new Date().toLocaleString("bn-BD")
+    }).then(() => {
+      document.getElementById("dep-trx-box").value = "";
+      document.getElementById("dep-input-amount").value = "";
+      document.getElementById("dep-step-two").classList.add("hidden");
+      document.getElementById("dep-step-one").classList.remove("hidden");
+      showPremiumPopup("success", "ডিপোজিট রিকোয়েস্ট জমা হয়েছে", "অ্যাডমিন যাচাই করলেই আপনার ব্যালেন্সে টাকা যুক্ত হবে।");
+      switchTab("history");
+    });
+  }
+
+  function selectWithdrawMethod(method, btn) {
+    selectedWdMethod = method;
+    document.querySelectorAll(".wd-method-btn").forEach((b) => b.classList.remove("selected"));
+    btn.classList.add("selected");
+  }
+
+  function submitWithdrawOrder() {
+    const me = getMe();
+    if (!me) return;
+    const acc = document.getElementById("wd-number").value.trim();
+    const amt = Number(document.getElementById("wd-amount").value);
+    const minW = Number(appState.settings?.minWithdraw ?? 800);
+
+    if (!acc || !amt) {
+      showPremiumPopup("warn", "তথ্য দিন", "Personal নম্বর এবং উত্তোলনের পরিমাণ লিখুন।");
+      return;
+    }
+    if (Number(me.deposited || 0) <= 0) {
+      showPremiumPopup("warn", "ডিপোজিট প্রয়োজন", "উত্তোলন সুবিধা সক্রিয় করতে আগে প্যাকেজ ডিপোজিট করুন।");
+      return;
+    }
+    if (amt < minW) {
+      showPremiumPopup("warn", "সর্বনিম্ন সীমা", `সর্বনিম্ন ৳${minW} টাকা উত্তোলন করা যাবে।`);
+      return;
+    }
+    if (amt > Number(me.balance || 0)) {
+      showPremiumPopup("error", "ব্যালেন্স কম আছে", "আপনার মূল ব্যালেন্সে পর্যাপ্ত টাকা নেই।");
+      return;
+    }
+
+    const waitDays = Number(me.withdrawEveryDays || 1);
+    if (me.packageActivatedAt) {
+      const daysPassed = (Date.now() - Number(me.packageActivatedAt)) / (1000 * 60 * 60 * 24);
+      if (daysPassed < waitDays) {
+        const left = Math.ceil(waitDays - daysPassed);
+        showPremiumPopup("warn", "সময়সীমা পূর্ণ হয়নি", `আপনার প্যাকেজ অনুযায়ী ${waitDays} দিন পরপর উত্তোলন করা যায়। আর প্রায় ${left} দিন অপেক্ষা করুন।`);
+        return;
+      }
+    }
+
+    const reqId = "REQ-" + Date.now();
+    writeDbPath("requests/" + reqId, {
+      id: reqId,
+      userKey: me.userKey,
+      userUid: me.uid,
+      userName: me.name,
+      userEmail: me.email || "",
+      type: "withdraw",
+      method: selectedWdMethod,
+      amount: amt,
+      ref: acc,
+      status: "Pending",
+      createdAt: new Date().toLocaleString("bn-BD")
+    }).then(() => {
+      document.getElementById("wd-number").value = "";
+      document.getElementById("wd-amount").value = "";
+      showPremiumPopup("success", "উত্তোলন রিকোয়েস্ট সফল", "অ্যাডমিন অনুমোদন করলে আপনার নম্বরে টাকা পাঠানো হবে।");
+      switchTab("history");
+    });
+  }
+
+  function openReferModal() {
+    const me = getMe();
+    if (!me) return;
+    const rate = Number(appState.settings?.referBonus ?? 100);
+    document.getElementById("refer-code-text").textContent = me.uid;
+    document.getElementById("refer-modal-desc").textContent = appState.settings?.referEnabled !== false
+      ? `আপনার রেফার কোড দিয়ে নতুন বন্ধু অ্যাকাউন্ট খুললেই প্রতি সফল রেফারে পাবেন ৳${rate} বোনাস!`
+      : "বর্তমানে রেফার বোনাস সাময়িকভাবে বন্ধ আছে, তবে আপনি আপনার রেফার কোড শেয়ার করতে পারবেন।";
+    document.getElementById("modal-ref-count").textContent = `${Number(me.referCount || 0)} জন`;
+    document.getElementById("modal-ref-earned").textContent = `৳${Number(me.referEarned || 0)}`;
+    document.getElementById("refer-modal").classList.remove("hidden");
+  }
+
+  function closeReferModal() {
+    document.getElementById("refer-modal").classList.add("hidden");
+  }
+
+  function copyUserReferCode() {
+    const code = document.getElementById("refer-code-text").textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+    closeReferModal();
+    showPremiumPopup("success", "রেফার কোড কপি হয়েছে", `আপনার রেফার কোড (${code}) কপি হয়েছে। বন্ধুকে সাইন-আপের সময় এটি ব্যবহার করতে বলুন।`);
+  }
+
+  function openAiSupport() {
+    document.getElementById("ai-support-drawer").classList.remove("hidden");
+    const feed = document.getElementById("ai-chat-feed");
+    if (feed.children.length === 0) {
+      appendAiBubble("bot", "স্বাগতম! আমি WORK JOB AI সাপোর্ট। অ্যাপের কাজ, প্যাকেজ, ডিপোজিট, উইথড্র, রেফার বোনাস বা যেকোনো প্রশ্নে আমাকে জিজ্ঞেস করুন—আমি A থেকে Z সব বুঝিয়ে দেব।");
+    }
+  }
+
+  function closeAiSupport() {
+    document.getElementById("ai-support-drawer").classList.add("hidden");
+  }
+
+  function quickAiPrompt(txt) {
+    document.getElementById("ai-user-input").value = txt;
+    sendAiQuestion();
+  }
+
+  function appendAiBubble(who, text) {
+    const feed = document.getElementById("ai-chat-feed");
+    const div = document.createElement("div");
+    div.className = who === "user"
+      ? "ml-auto max-w-[82%] bg-slate-900 text-white px-3.5 py-2.5 rounded-2xl rounded-br-xs shadow-xs leading-relaxed"
+      : "mr-auto max-w-[88%] bg-white border border-slate-200 text-slate-800 px-3.5 py-2.5 rounded-2xl rounded-bl-xs shadow-xs leading-relaxed";
+    div.textContent = text;
+    feed.appendChild(div);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function generateSmartAiReply(raw) {
+    const q = raw.toLowerCase();
+    const nums = appState.settings?.paymentNumbers || {};
+    const minW = Number(appState.settings?.minWithdraw ?? 800);
+    const minD = Number(appState.settings?.minDeposit ?? 500);
+    const bonus = Number(appState.settings?.loginBonus ?? 100);
+    const refB = Number(appState.settings?.referBonus ?? 100);
+
+    if (
+      q.includes("কে বানাই") || q.includes("কে তৈরি") || q.includes("কোন দেশ") ||
+      q.includes("কি সাইট") || q.includes("বিশ্বস্ত") || q.includes("মালিক")
+    ) {
+      return "WORK JOB বাংলাদেশের একটি বিশ্বস্ত ডিজিটাল প্ল্যাটফর্ম, যেখানে নিরাপদ পদ্ধতিতে দৈনিক অ্যাড টাস্ক, VIP প্যাকেজ ও রেফার প্রোগ্রামের মাধ্যমে কাজ করার সুবিধা রয়েছে।";
+    }
+
+    if (q.includes("রেফার") || q.includes("refer") || q.includes("আমন্ত্রণ") || q.includes("বন্ধু")) {
+      return `আপনার প্রোফাইল বা হোম পেজের 'রেফার' কার্ড থেকে আপনার ইউনিক রেফার কোডটি কপি করে বন্ধুকে দিন। আপনার বন্ধু নতুন অ্যাকাউন্ট খোলার সময় কোডটি বসালে প্রতি সফল রেফারে ৳${refB} বোনাস সরাসরি আপনার ব্যালেন্সে যুক্ত হবে।`;
+    }
+
+    if (q.includes("ডিপোজিট") || q.includes("টাকা অ্যাড") || q.includes("add money") || q.includes("বিকাশ") || q.includes("নগদ") || q.includes("রকেট")) {
+      return `'Add Money' অপশনে গিয়ে পরিমাণ (সর্বনিম্ন ৳${minD}) লিখে বিকাশ (${nums.bkash}), নগদ (${nums.nagad}) বা রকেট (${nums.rocket}) সিলেক্ট করুন। পরবর্তী ধাপে নম্বর কপি করে Send Money করার পর সঠিক Transaction ID দিয়ে VERIFY চাপুন—অ্যাডমিন অনুমোদন করলেই ব্যালেন্স যুক্ত হয়ে যাবে।`;
+    }
+
+    if (q.includes("উইথড্র") || q.includes("উত্তোলন") || q.includes("টাকা বের") || q.includes("withdraw")) {
+      return `'উত্তোলন' অপশনে গিয়ে মাধ্যম (bKash, Rocket বা Nagad), আপনার Personal নম্বর ও পরিমাণ (সর্বনিম্ন ৳${minW}) লিখে রিকোয়েস্ট পাঠান। উত্তোলনের জন্য অ্যাকাউন্টে ডিপোজিট, পর্যাপ্ত ব্যালেন্স এবং প্যাকেজের নির্ধারিত দিন পূর্ণ থাকতে হবে।`;
+    }
+
+    if (q.includes("প্যাকেজ") || q.includes("অ্যাড") || q.includes("কাজ") || q.includes("আয়")) {
+      const list = (appState.packages || [])
+        .map((p) => `${p.name} (৳${p.price}): দিনে ${p.dailyAds}টি অ্যাড × ৳${p.adReward} = ৳${p.dailyAds * p.adReward}`)
+        .join(" | ");
+      return `নতুন অ্যাকাউন্টে ৳${bonus} ওয়েলকাম বোনাস রয়েছে। 'প্যাকেজ' সেকশন থেকে প্ল্যান সক্রিয় করলে প্রতিদিন 'কাজ / অ্যাড' সেকশনে গিয়ে নির্ধারিত অ্যাড দেখে আয় করতে পারবেন। বর্তমান প্যাকেজসমূহ: ${list}।`;
+    }
+
+    return "আমি WORK JOB AI সাপোর্ট—আপনি অ্যাপের কাজ করার নিয়ম, ডিপোজিট, উইথড্র, VIP প্যাকেজ, রেফার বোনাস অথবা যেকোনো সাধারণ বিষয়ে প্রশ্ন করলে আমি পরিষ্কারভাবে সাহায্য করব।";
+  }
+
+  function sendAiQuestion() {
+    const inp = document.getElementById("ai-user-input");
+    const txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = "";
+    appendAiBubble("user", txt);
+    setTimeout(() => appendAiBubble("bot", generateSmartAiReply(txt)), 220);
+  }
+
+  function renderUI() {
+    const me = getMe();
+    document.getElementById("view-auth").classList.toggle("hidden", Boolean(me));
+    document.getElementById("view-main").classList.toggle("hidden", !me);
+    renderLiveFeedRows();
+
+    if (!me) return;
+
+    if (me.blocked) {
+      logoutUser();
+      showPremiumPopup("error", "অ্যাকাউন্ট স্থগিত", "অ্যাডমিন কর্তৃক আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে।");
+      return;
+    }
+
+    const balFormatted = "৳" + Number(me.balance || 0).toFixed(2);
+    document.getElementById("home-name").textContent = me.name;
+    document.getElementById("home-uid").textContent = me.uid;
+    document.getElementById("home-notice-marquee").textContent = appState.settings?.notice || DEFAULT_APP_DATA.settings.notice;
+    document.getElementById("pkg-bal").textContent = balFormatted;
+    document.getElementById("wd-bal").textContent = balFormatted;
+    document.getElementById("dep-top-bal").textContent = "৳" + Number(me.balance || 0).toFixed(0);
+    document.getElementById("dep-min-note").textContent = "সর্বনিম্ন ৳" + (appState.settings?.minDeposit ?? 500);
+    document.getElementById("wd-min-label").textContent = "৳" + (appState.settings?.minWithdraw ?? 800);
+
+    const today = new Date().toISOString().slice(0, 10);
+    const streak = Number(me.checkinStreak || 0);
+    const checkedToday = me.lastCheckinDate === today;
+    document.getElementById("checkin-day-badge").textContent = `Day ${streak || 1}/7`;
+    const daysRow = document.getElementById("checkin-days-row");
+    daysRow.innerHTML = [1, 2, 3, 4, 5, 6, 7].map((d) => {
+      const done = d <= streak;
+      return `<div class="py-2 rounded-xl ${done ? "bg-slate-900 text-amber-300" : "bg-slate-100 text-slate-500"}">${done ? "✓" : d}</div>`;
+    }).join("");
+    const chkBtn = document.getElementById("btn-daily-checkin");
+    chkBtn.textContent = checkedToday ? "আজ চেক-ইন সম্পন্ন হয়েছে ✓" : `আজকের বোনাস নিন (+৳${appState.settings?.dailyCheckinBonus ?? 15})`;
+    chkBtn.className = checkedToday
+      ? "w-full py-2.5 rounded-xl bg-slate-200 text-slate-600 text-xs font-extrabold"
+      : "w-full py-2.5 rounded-xl premium-btn text-white text-xs font-extrabold shadow";
+
+    const doneToday = me.lastAdDate === today ? Number(me.adsCompletedToday || 0) : 0;
+    const limitToday = Number(me.dailyAdsLimit || 0);
+    const perAd = Number(me.adReward || appState.settings?.adReward || 100);
+
+    document.getElementById("prof-avatar").textContent = (me.name || "W")[0].toUpperCase();
+    document.getElementById("prof-name").textContent = me.name;
+    document.getElementById("prof-email").textContent = me.email || "Google Verified Member";
+    document.getElementById("prof-uid-tag").textContent = "ID: " + me.uid;
+    document.getElementById("prof-rank-tag").textContent = me.activePackageId ? "VIP Active" : "Starter Member";
+    document.getElementById("prof-bal").textContent = balFormatted;
+    document.getElementById("prof-dep").textContent = "৳" + Number(me.deposited || 0);
+    document.getElementById("prof-wd").textContent = "৳" + Number(me.withdrawn || 0);
+    document.getElementById("prof-refer-rate").textContent = "৳" + Number(appState.settings?.referBonus ?? 100);
+    document.getElementById("prof-refer-count").textContent = Number(me.referCount || 0) + " জন";
+    document.getElementById("prof-refer-earned").textContent = "৳" + Number(me.referEarned || 0);
+    document.getElementById("prof-pkg-name").textContent = me.activePackageName || "কোনো প্যাকেজ নেই";
+    document.getElementById("prof-ads-stat").textContent = `${doneToday} / ${limitToday} সম্পন্ন`;
+
+    document.getElementById("packages-container").innerHTML = (appState.packages || []).map((p) => {
+      const dailyTotal = Number(p.dailyAds || 3) * Number(p.adReward || 100);
+      return `
+        <div class="glass-card rounded-3xl overflow-hidden">
+          <div class="premium-header text-white p-4 flex items-center justify-between">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase">${p.name}</span>
+              <p class="text-2xl font-extrabold mt-1">৳${Number(p.price).toLocaleString("en-BD")}</p>
+            </div>
+            <div class="text-right text-xs">
+              <p class="text-amber-300 font-extrabold">দৈনিক আয়: ৳${dailyTotal}</p>
+              <p class="text-teal-200 mt-0.5">${p.withdrawEveryDays || 2} দিন পরপর উত্তোলন</p>
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-slate-500">দৈনিক অ্যাড</p>
+                <p class="font-extrabold text-slate-900 mt-0.5">${p.dailyAds} টি</p>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <p class="text-emerald-700">প্রতি অ্যাড</p>
+                <p class="font-extrabold text-emerald-700 mt-0.5">৳${p.adReward}</p>
+              </div>
+              <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <p class="text-slate-500">মেয়াদ</p>
+                <p class="font-extrabold text-slate-900 mt-0.5">${p.validityDays || 30} দিন</p>
+              </div>
+            </div>
+            <button type="button" onclick="buyVipPackage('${p.id}')" class="w-full py-3 rounded-2xl premium-btn text-white font-extrabold text-xs shadow">
+              প্যাকেজটি সক্রিয় করুন →
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("ads-pkg-title").textContent = me.activePackageName || "কোনো প্যাকেজ নেই";
+    document.getElementById("ads-progress-label").textContent = `${doneToday} / ${limitToday} সম্পন্ন`;
+
+    if (limitToday <= 0) {
+      document.getElementById("ads-list-container").innerHTML = `
+        <div class="glass-card rounded-3xl p-5 text-center space-y-3">
+          <p class="text-sm font-extrabold text-slate-900">এখনো কোনো VIP প্যাকেজ চালু নেই</p>
+          <p class="text-xs text-slate-500">দৈনিক অ্যাড দেখে আয় শুরু করতে প্যাকেজ সেকশন থেকে একটি প্ল্যান সক্রিয় করুন।</p>
+          <button type="button" onclick="switchTab('packages')" class="px-5 py-2.5 rounded-2xl premium-btn text-white text-xs font-extrabold shadow">
+            প্যাকেজ দেখুন
+          </button>
+        </div>
+      `;
+    } else {
+      let html = "";
+      for (let i = 1; i <= limitToday; i++) {
+        const watched = i <= doneToday;
+        html += `
+          <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-extrabold text-slate-900">স্পন্সরড অ্যাড টাস্ক #${i}</p>
+              <p class="text-xs font-extrabold text-emerald-600 mt-0.5">আয়: +৳${perAd}</p>
+            </div>
+            <button type="button" onclick="completeAdTask(${i})" ${watched ? "disabled" : ""} class="px-4 py-2 rounded-xl text-xs font-extrabold ${
+              watched ? "bg-slate-200 text-slate-500" : "premium-btn text-white shadow"
+            }">
+              ${watched ? "সম্পন্ন ✓" : "অ্যাড দেখুন"}
+            </button>
+          </div>
+        `;
+      }
+      document.getElementById("ads-list-container").innerHTML = html;
+    }
+
+    const myReqs = Object.values(appState.requests || {}).filter((r) => r.userKey === me.userKey).reverse();
+    document.getElementById("history-container").innerHTML = myReqs.length === 0
+      ? `<p class="text-center text-xs text-slate-400 py-10">এখনো কোনো লেনদেনের রেকর্ড নেই।</p>`
+      : myReqs.map((r) => `
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between text-xs">
+            <div>
+              <p class="font-extrabold text-slate-900">${r.type === "deposit" ? "ডিপোজিট" : "উত্তোলন"} • ${r.method}</p>
+              <p class="text-slate-400 mt-0.5">${r.ref} • ${r.createdAt}</p>
+            </div>
+            <div class="text-right">
+              <p class="font-extrabold text-slate-900">৳${Number(r.amount).toLocaleString("en-BD")}</p>
+              <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                r.status === "Approved"
+                  ? "bg-emerald-100 text-emerald-700"
+                  : r.status === "Rejected"
+                    ? "bg-rose-100 text-rose-700"
+                    : "bg-amber-100 text-amber-700"
+              }">${r.status}</span>
+            </div>
+          </div>
+        `).join("");
+  }
+
+  initApp();
+</script>
+</body>
+</html>
