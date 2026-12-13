@@ -3,638 +3,1115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WORK JOB — Master Admin Control Panel</title>
+  <title>ClearPay — অ্যাডমিন ও রিয়েল-টাইম কন্ট্রোল প্যানেল</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --alta-bg: #0c0408;
+      --alta-shell: #13070d;
+      --alta-card: #1d0c15;
+    }
     body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-      background-color: #f1eff7;
-      color: #0f172a;
+      background: radial-gradient(circle at top, #3b071c 0%, #0c0408 55%, #050204 100%);
+      color: #fff1f5;
       margin: 0;
       padding: 0;
     }
-    .admin-top-grad {
-      background: linear-gradient(135deg, #3d0854 0%, #641587 55%, #7b2cbf 100%);
+    .adm-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--alta-shell);
+      box-shadow: 0 25px 75px rgba(0, 0, 0, 0.85);
     }
-    .admin-btn {
-      background: linear-gradient(90deg, #641587 0%, #430a5d 100%);
+    .adm-banner {
+      background: linear-gradient(145deg, #270715 0%, #4c0924 55%, #2b091a 100%);
+      border-bottom: 1px solid rgba(251, 113, 133, 0.25);
     }
-    .panel-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 25px -15px rgba(61, 8, 84, 0.18);
+    .adm-alta-btn {
+      background: linear-gradient(95deg, #f43f5e 0%, #e11d48 52%, #be123c 100%);
+      color: #ffffff;
+    }
+    .adm-gold-btn {
+      background: linear-gradient(95deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      color: #1f0912;
+    }
+    .adm-surface {
+      background: rgba(29, 12, 21, 0.96);
+      border: 1px solid rgba(251, 113, 133, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+    .adm-note {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a;
+    }
+    @keyframes admPop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .adm-pop {
+      animation: admPop 0.18s ease-out forwards;
     }
   </style>
 </head>
 <body>
 
-  <!-- ===================================================================== -->
-  <!-- ১. অ্যাডমিন লগইন স্ক্রিন (PIN / Password: 2009) -->
-  <!-- ===================================================================== -->
-  <div id="admin-lock-screen" class="min-h-screen flex items-center justify-center p-4 admin-top-grad">
-    <div class="w-full max-w-md bg-white rounded-3xl p-7 shadow-2xl space-y-5">
-      <div class="text-center space-y-1">
-        <div class="mx-auto w-16 h-16 rounded-2xl admin-top-grad text-white font-extrabold text-xl flex items-center justify-center shadow-md">
-          WJ
-        </div>
-        <h1 class="text-2xl font-extrabold text-[#3d0854] pt-2">WORK JOB Admin Panel</h1>
-        <p class="text-xs text-slate-500">অ্যাডমিন প্যানেলে প্রবেশ করতে লগইন কোড দিন</p>
-      </div>
+<div class="adm-shell">
 
-      <div class="space-y-3">
-        <label class="block text-xs font-bold text-slate-700">Admin Access Code / PIN</label>
-        <input
-          id="admin-pin-input"
-          type="password"
-          placeholder="লগইন পিন লিখুন"
-          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:border-[#641587]"
-          onkeydown="if(event.key==='Enter') unlockAdmin()"
-        />
-        <button
-          onclick="unlockAdmin()"
-          class="w-full py-3.5 rounded-xl admin-btn text-white font-extrabold text-sm tracking-wider shadow-lg active:scale-[0.99] transition"
-        >
-          UNLOCK ADMIN PANEL
-        </button>
+  <!-- ADMIN LOGIN GATE -->
+  <div id="adm-gate" class="min-h-screen flex flex-col justify-center px-5 py-8 adm-banner">
+    <div class="adm-surface rounded-[28px] p-6 space-y-4">
+      <div class="text-center space-y-1.5">
+        <span class="px-3 py-1 rounded-full adm-gold-btn text-[10px] font-extrabold uppercase">CLEARPAY ADMIN CONSOLE</span>
+        <h1 class="text-xl font-extrabold text-white pt-1">অ্যাডমিন ও রিয়েল-টাইম কন্ট্রোল</h1>
+        <p class="text-xs text-rose-200/75">রিকোয়েস্ট, ইউজার, আর্টিফিশিয়াল র‍্যাঙ্কিং ও ২০টি ফিচার নিয়ন্ত্রণ করুন</p>
       </div>
+      <div>
+        <label class="block text-xs font-bold text-rose-200 mb-1">অ্যাডমিন পিন দিন</label>
+        <input id="adm-pin-input" type="password" placeholder="••••" class="w-full px-4 py-3 rounded-2xl bg-[#12050b] border border-rose-900/70 text-center text-base font-extrabold tracking-widest text-white focus:outline-none focus:border-rose-400" onkeydown="if(event.key==='Enter') admLogin()" />
+      </div>
+      <button type="button" onclick="admLogin()" class="w-full py-3.5 rounded-2xl adm-alta-btn font-extrabold text-sm shadow-lg">
+        অ্যাডমিন প্যানেলে প্রবেশ →
+      </button>
+      <p id="adm-gate-err" class="hidden text-center text-xs font-bold text-rose-300"></p>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- ২. মেইন অ্যাডমিন কন্ট্রোল ড্যাশবোর্ড -->
-  <!-- ===================================================================== -->
-  <div id="admin-dashboard" class="hidden min-h-screen pb-14">
-    <!-- Top Header -->
-    <header class="admin-top-grad text-white sticky top-0 z-30 shadow-md">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">MASTER ADMIN</span>
-          <div>
-            <h2 class="text-base font-extrabold leading-tight">WORK JOB Control Center</h2>
-            <p id="db-mode-badge" class="text-[11px] text-purple-200">Local Sync Mode • User Panel Connected</p>
-          </div>
-        </div>
+  <!-- ADMIN DASHBOARD -->
+  <div id="adm-panel" class="hidden pb-12">
+    <div class="adm-banner px-4 py-4 flex items-center justify-between">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full adm-gold-btn text-[10px] font-extrabold">REAL-TIME SYNC</span>
+        <h2 class="text-base font-extrabold text-white mt-1">ClearPay অ্যাডমিন প্যানেল</h2>
+      </div>
+      <button type="button" onclick="admLogout()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold text-rose-200">
+        লগআউট ↪
+      </button>
+    </div>
 
-        <div class="flex items-center gap-2.5">
-          <button
-            id="auto-feed-toggle-btn"
-            onclick="toggleAutoPaymentFeed()"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold shadow transition"
-          >
-            অটো লাইভ পেমেন্ট: ON
-          </button>
-          <button
-            onclick="lockAdmin()"
-            class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
-          >
-            লক করুন
-          </button>
+    <!-- Top Live Stats -->
+    <div class="px-4 pt-4 grid grid-cols-4 gap-2 text-center">
+      <div class="adm-surface p-2.5 rounded-2xl">
+        <p class="text-[10px] text-rose-200/70">মোট সদস্য</p>
+        <p id="st-users" class="text-base font-extrabold text-white mt-0.5">0</p>
+      </div>
+      <div class="adm-surface p-2.5 rounded-2xl">
+        <p class="text-[10px] text-rose-200/70">পেন্ডিং</p>
+        <p id="st-pending" class="text-base font-extrabold text-amber-300 mt-0.5">0</p>
+      </div>
+      <div class="adm-surface p-2.5 rounded-2xl">
+        <p class="text-[10px] text-rose-200/70">ডিপোজিট</p>
+        <p id="st-dep" class="text-sm font-extrabold text-emerald-300 mt-0.5">৳0</p>
+      </div>
+      <div class="adm-surface p-2.5 rounded-2xl">
+        <p class="text-[10px] text-rose-200/70">উইথড্র</p>
+        <p id="st-wd" class="text-sm font-extrabold text-rose-300 mt-0.5">৳0</p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="px-4 pt-3 flex gap-1.5 overflow-x-auto text-xs font-extrabold pb-1">
+      <button type="button" onclick="admTab('requests')" id="atab-requests" class="px-3.5 py-2 rounded-xl adm-alta-btn shrink-0">রিকোয়েস্ট</button>
+      <button type="button" onclick="admTab('users')" id="atab-users" class="px-3.5 py-2 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">ইউজার কন্ট্রোল</button>
+      <button type="button" onclick="admTab('notices')" id="atab-notices" class="px-3.5 py-2 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">নোটিস ও পপআপ</button>
+      <button type="button" onclick="admTab('features')" id="atab-features" class="px-3.5 py-2 rounded-xl bg-[#1d0c15] text-amber-300 shrink-0">২০ ফিচার ও র‍্যাংক</button>
+      <button type="button" onclick="admTab('tickets')" id="atab-tickets" class="px-3.5 py-2 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">টিকিট</button>
+      <button type="button" onclick="admTab('packages')" id="atab-packages" class="px-3.5 py-2 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">প্যাকেজ</button>
+      <button type="button" onclick="admTab('settings')" id="atab-settings" class="px-3.5 py-2 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">সেটিংস</button>
+    </div>
+
+    <!-- TAB 1: REQUESTS -->
+    <div id="apage-requests" class="adm-page p-4 space-y-3">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ রিকোয়েস্ট গাইড:</strong> উইথড্র বা রিচার্জ রিকোয়েস্ট পাঠানোর সাথে সাথেই ব্যালেন্স কাটা হয়। তাই <strong>Reject</strong> করলে টাকা অটো ইউজারের ব্যালেন্সে রিফান্ড হবে। <strong>Approve</strong> করলে উইথড্রর ক্ষেত্রে মোট উত্তোলন যুক্ত হবে।
+      </div>
+
+      <div class="flex gap-1.5 overflow-x-auto text-[11px] font-extrabold">
+        <button type="button" onclick="admSetReqFilter('Pending')" id="rf-Pending" class="px-3 py-1.5 rounded-xl adm-alta-btn shrink-0">Pending</button>
+        <button type="button" onclick="admSetReqFilter('deposit')" id="rf-deposit" class="px-3 py-1.5 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">Deposit</button>
+        <button type="button" onclick="admSetReqFilter('withdraw')" id="rf-withdraw" class="px-3 py-1.5 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">Withdraw</button>
+        <button type="button" onclick="admSetReqFilter('recharge')" id="rf-recharge" class="px-3 py-1.5 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">Recharge</button>
+        <button type="button" onclick="admSetReqFilter('transfer')" id="rf-transfer" class="px-3 py-1.5 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">Send Money</button>
+        <button type="button" onclick="admSetReqFilter('ALL')" id="rf-ALL" class="px-3 py-1.5 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0">All</button>
+      </div>
+
+      <div id="adm-req-list" class="space-y-2.5"></div>
+    </div>
+
+    <!-- TAB 2: USERS CONTROL -->
+    <div id="apage-users" class="adm-page hidden p-4 space-y-3">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ ইউজার A-to-Z কন্ট্রোল:</strong> যেকোনো সদস্যের ব্যালেন্স সরাসরি বদলানো, প্যাকেজ অ্যাসাইন, ডিপোজিট বাইপাস, কারণসহ ব্লক/সাসপেন্ড অথবা সম্পূর্ণ ডাটা ওয়াইপ করে নতুন করে ৳0-তে ফেরানো যাবে।
+      </div>
+
+      <input id="adm-user-search" type="text" oninput="admRenderUsers()" placeholder="নাম, ইমেইল, ফোন বা CP আইডি দিয়ে খুঁজুন..." class="w-full px-4 py-2.5 rounded-2xl bg-[#1d0c15] border border-rose-900/70 text-xs text-white focus:outline-none focus:border-rose-400" />
+      <div id="adm-user-list" class="space-y-3"></div>
+    </div>
+
+    <!-- TAB 3: NOTICES & POPUP -->
+    <div id="apage-notices" class="adm-page hidden p-4 space-y-4">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ কুইক নোটিস ও পপআপ:</strong> এক ক্লিকে রেডিমেড নোটিস সেট করুন অথবা নিজের কাস্টম নোটিস ও গ্লোবাল পপআপ পাঠান।
+      </div>
+
+      <div class="adm-surface rounded-3xl p-4 space-y-2.5">
+        <p class="text-xs font-extrabold text-amber-300">⚡ এক-ক্লিক রেডিমেড নোটিস টেমপ্লেট</p>
+        <div class="grid grid-cols-2 gap-2 text-[11px] font-extrabold">
+          <button type="button" onclick="admApplyPresetNotice('deposit')" class="p-2.5 rounded-xl bg-[#12050b] border border-rose-400/30 text-emerald-300 text-left">➕ ডিপোজিট চালু নোটিস</button>
+          <button type="button" onclick="admApplyPresetNotice('withdraw')" class="p-2.5 rounded-xl bg-[#12050b] border border-rose-400/30 text-amber-300 text-left">💸 উইথড্র আপডেট নোটিস</button>
+          <button type="button" onclick="admApplyPresetNotice('recharge')" class="p-2.5 rounded-xl bg-[#12050b] border border-rose-400/30 text-sky-300 text-left">📱 রিচার্জ ফাস্ট নোটিস</button>
+          <button type="button" onclick="admApplyPresetNotice('offer')" class="p-2.5 rounded-xl bg-[#12050b] border border-rose-400/30 text-rose-300 text-left">🎁 বোনাস ও রেফার নোটিস</button>
         </div>
       </div>
 
-      <!-- Sub Navigation -->
-      <div class="bg-black/15 border-t border-white/10">
-        <div class="max-w-6xl mx-auto px-4 flex gap-2 overflow-x-auto py-2 text-xs font-bold">
-          <button onclick="switchAdminSection('requests')" data-sec="requests" class="sec-tab px-3.5 py-1.5 rounded-lg bg-white text-[#3d0854]">
-            💳 ডিপোজিট ও উত্তোলন
-          </button>
-          <button onclick="switchAdminSection('packages')" data-sec="packages" class="sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10">
-            📦 প্যাকেজ ম্যানেজমেন্ট
-          </button>
-          <button onclick="switchAdminSection('settings')" data-sec="settings" class="sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10">
-            ⚙️ নাম্বার ও নিয়ম সেটিংস
-          </button>
-          <button onclick="switchAdminSection('users')" data-sec="users" class="sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10">
-            👥 ইউজার তালিকা
-          </button>
+      <div class="adm-surface rounded-3xl p-4 space-y-3 text-xs">
+        <p class="font-extrabold text-sm text-white">📢 স্ক্রলিং নোটিস ব্যানার</p>
+        <textarea id="adm-notice" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#12050b] border border-rose-900/70 text-white"></textarea>
+
+        <p class="font-extrabold text-sm text-amber-300 pt-1">🚨 গ্লোবাল পপআপ ঘোষণা (সবার স্ক্রিনে পপআপ হবে)</p>
+        <textarea id="adm-global-popup" rows="2" placeholder="খালি রাখলে কোনো পপআপ দেখাবে না" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#12050b] border border-rose-900/70 text-white"></textarea>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-bold text-rose-200">🛠️ মেইনটেন্যান্স মোড</span>
+          <input id="adm-maint-mode" type="checkbox" class="w-4 h-4 accent-rose-500" />
         </div>
+        <input id="adm-maint-msg" type="text" placeholder="মেইনটেন্যান্স বার্তা..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#12050b] border border-rose-900/70 text-white" />
+
+        <button type="button" onclick="admSaveNotices()" class="w-full py-3 rounded-2xl adm-alta-btn font-extrabold text-xs shadow-lg">
+          নোটিস ও ঘোষণা সংরক্ষণ করুন ✓
+        </button>
       </div>
-    </header>
+    </div>
 
-    <main class="max-w-6xl mx-auto px-4 pt-5 space-y-6">
-
-      <!-- Overview Stats -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-        <div class="panel-card rounded-2xl p-4">
-          <p class="text-xs text-slate-500">মোট ইউজার</p>
-          <p id="stat-total-users" class="text-2xl font-extrabold text-[#3d0854] mt-1">0</p>
-        </div>
-        <div class="panel-card rounded-2xl p-4">
-          <p class="text-xs text-slate-500">পেন্ডিং রিকোয়েস্ট</p>
-          <p id="stat-pending-reqs" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
-        </div>
-        <div class="panel-card rounded-2xl p-4">
-          <p class="text-xs text-slate-500">অনুমোদিত ডিপোজিট</p>
-          <p id="stat-approved-dep" class="text-2xl font-extrabold text-emerald-600 mt-1">৳0</p>
-        </div>
-        <div class="panel-card rounded-2xl p-4">
-          <p class="text-xs text-slate-500">অনুমোদিত উত্তোলন</p>
-          <p id="stat-approved-wd" class="text-2xl font-extrabold text-rose-600 mt-1">৳0</p>
-        </div>
+    <!-- TAB 4: 20 NEW FEATURES & ARTIFICIAL RANKING CONTROL -->
+    <div id="apage-features" class="adm-page hidden p-4 space-y-4 text-xs">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ ২০টি ফিচার ও র‍্যাঙ্কিং কন্ট্রোল:</strong> নতুন ওয়েবসাইটে র‍্যাঙ্কিং/লিডারবোর্ড ভরা রাখতে নিচে আর্টিফিশিয়াল ইউজার যোগ/মুছতে পারবেন এবং ইউজার প্যানেলের প্রতিটি ফিচার অন/অফ ও ভ্যালু সেট করতে পারবেন।
       </div>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 1: DEPOSIT & WITHDRAW REQUESTS -->
-      <!-- ================================================================= -->
-      <section id="sec-requests" class="admin-sec space-y-4">
+      <!-- Artificial Leaderboard Manager -->
+      <div class="adm-surface rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[#3d0854]">ডিপোজিট ও উত্তোলনের রিকোয়েস্টসমূহ</h3>
-          <span class="text-xs text-slate-500">Approve করলে ইউজারের ব্যালেন্স স্বয়ংক্রিয়ভাবে আপডেট হবে</span>
+          <h3 class="font-extrabold text-sm text-amber-300">🏆 আর্টিফিশিয়াল র‍্যাঙ্কিং / লিডারবোর্ড</h3>
+          <label class="flex items-center gap-1.5 font-bold text-rose-200">
+            <input id="af-lb-on" type="checkbox" class="w-4 h-4 accent-rose-500" /> সক্রিয়
+          </label>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="af-art-name" type="text" placeholder="নাম (যেমন: Arif H***)" class="px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          <input id="af-art-uid" type="text" placeholder="ID (CP99102)" class="px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          <input id="af-art-ref" type="number" placeholder="রেফার সংখ্যা" class="px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        </div>
+        <button type="button" onclick="admAddArtificialRank()" class="w-full py-2.5 rounded-xl adm-gold-btn font-extrabold text-xs">
+          + আর্টিফিশিয়াল ইউজার র‍্যাঙ্কিংয়ে যোগ করুন
+        </button>
+        <div id="adm-art-rank-list" class="space-y-1.5 pt-1"></div>
+      </div>
+
+      <!-- 20 Features Switches & Values -->
+      <div class="adm-surface rounded-3xl p-4 space-y-3">
+        <h3 class="font-extrabold text-sm text-white">⚙️ ২০টি ফিচার সুইচ, বোনাস ও লিমিট</h3>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১. সেভিংস ভল্ট</span><input id="af-vault-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>২. প্রোমো কোড</span><input id="af-promo-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>৩. স্পিন হুইল</span><input id="af-spin-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>৪. ডেইলি মিশন</span><input id="af-mission-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>৫. ফ্ল্যাশ বোনাস</span><input id="af-flash-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>৬. স্ট্রিক বোনাস</span><input id="af-streak-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>৮. মাই টিম লিস্ট</span><input id="af-team-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>৯. র‍্যাংক কার্ড</span><input id="af-rank-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১০. চ্যানেল লিংক</span><input id="af-channel-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১১. আর্নিং সামারি</span><input id="af-earn-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১২. ডিজিটাল রিসিপ্ট</span><input id="af-receipt-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১৩. নোটিস ইনবক্স</span><input id="af-inbox-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১৬. সাপোর্ট টিকিট</span><input id="af-ticket-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১৭. পাসওয়ার্ড বদল</span><input id="af-pass-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১৮. সেভড বুকমার্ক</span><input id="af-bm-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold">
+            <span>১৯. FAQ গাইড</span><input id="af-faq-on" type="checkbox" class="accent-rose-500" />
+          </label>
+          <label class="p-2.5 rounded-xl bg-[#12050b] border border-rose-900/60 flex items-center justify-between font-bold col-span-2">
+            <span>২০. ইউজার প্রেফারেন্স (হাইড ব্যালেন্স সেটিং)</span><input id="af-pref-on" type="checkbox" class="accent-rose-500" />
+          </label>
         </div>
 
-        <div id="admin-requests-list" class="space-y-3"></div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 2: PACKAGES MANAGEMENT (Add / Edit / Delete / Adjust) -->
-      <!-- ================================================================= -->
-      <section id="sec-packages" class="admin-sec hidden space-y-5">
-        <div class="panel-card rounded-2xl p-5 space-y-4">
-          <h3 class="text-base font-extrabold text-[#3d0854]">নতুন প্যাকেজ যুক্ত করুন</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
-            <input id="new-pkg-name" type="text" placeholder="প্যাকেজের নাম (যেমন: VIP Gold)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <input id="new-pkg-price" type="number" placeholder="দাম (৳, যেমন: 1500)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <input id="new-pkg-ads" type="number" placeholder="দৈনিক অ্যাড (যেমন: 5)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <input id="new-pkg-reward" type="number" placeholder="প্রতি অ্যাড আয় (৳100)" value="100" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <input id="new-pkg-wd-days" type="number" placeholder="উত্তোলন দিন পরপর (যেমন: 2)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <button onclick="addNewPackage()" class="py-2.5 px-4 rounded-xl admin-btn text-white text-xs font-extrabold shadow">
-              + প্যাকেজ যোগ করুন
-            </button>
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <h3 class="text-base font-extrabold text-[#3d0854]">বর্তমান প্যাকেজসমূহ (দাম, অ্যাড ও দিন কমানো-বাড়ানো যাবে)</h3>
-          <div id="admin-packages-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 3: PAYMENT NUMBERS & PLATFORM RULES -->
-      <!-- ================================================================= -->
-      <section id="sec-settings" class="admin-sec hidden space-y-5">
-        <div class="panel-card rounded-2xl p-5 space-y-4">
-          <h3 class="text-base font-extrabold text-[#3d0854]">পেমেন্ট নাম্বার ও মূল নিয়মাবলি</h3>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">বিকাশ (bKash) নাম্বার</label>
-              <input id="cfg-bkash" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">নগদ (Nagad) নাম্বার</label>
-              <input id="cfg-nagad" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">রকেট (Rocket) নাম্বার</label>
-              <input id="cfg-rocket" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">লগইন বোনাস (৳)</label>
-              <input id="cfg-bonus" type="number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">সর্বনিম্ন উত্তোলন সীমা (৳)</label>
-              <input id="cfg-min-wd" type="number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">অটো লাইভ পেমেন্ট স্ট্যাটাস</label>
-              <select id="cfg-autofeed" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
-                <option value="true">ON (সবসময় চলমান)</option>
-                <option value="false">OFF (বন্ধ রাখা)</option>
-              </select>
-            </div>
-          </div>
-
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">হোমপেজের চলমান নোটিস (Notice)</label>
-            <input id="cfg-notice" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <label class="text-rose-200/80 block mb-1">ভল্ট লাভ (%)</label>
+            <input id="af-vault-pct" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
           </div>
-
-          <button onclick="saveAdminSettings()" class="px-6 py-3 rounded-xl admin-btn text-white text-xs font-extrabold shadow">
-            সব সেটিংস সংরক্ষণ করুন
-          </button>
+          <div>
+            <label class="text-rose-200/80 block mb-1">মিশন বোনাস (৳)</label>
+            <input id="af-mission-b" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/80 block mb-1">ফ্ল্যাশ বোনাস (৳)</label>
+            <input id="af-flash-b" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/80 block mb-1">স্ট্রিক বোনাস (৳)</label>
+            <input id="af-streak-b" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
         </div>
-      </section>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 4: USERS & BALANCE CONTROL -->
-      <!-- ================================================================= -->
-      <section id="sec-users" class="admin-sec hidden space-y-4">
-        <h3 class="text-base font-extrabold text-[#3d0854]">রেজিস্টার্ড ইউজার ও ব্যালেন্স নিয়ন্ত্রণ</h3>
-        <div id="admin-users-list" class="space-y-3"></div>
-      </section>
+        <div>
+          <label class="text-rose-200/80 block mb-1">স্পিন রিওয়ার্ড পুল (কমা দিয়ে লিখুন, যেমন: 5,10,15,25)</label>
+          <input id="af-spin-pool" type="text" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        </div>
 
-    </main>
+        <div>
+          <label class="text-rose-200/80 block mb-1">প্রোমো কোডসমূহ (CODE:BONUS কমা দিয়ে, যেমন: CLEAR10:10,VIP25:25)</label>
+          <input id="af-promo-map" type="text" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        </div>
+
+        <div>
+          <label class="text-rose-200/80 block mb-1">ইনবক্স নোটিস যুক্ত করুন (শিরোনাম | বার্তা)</label>
+          <div class="flex gap-2">
+            <input id="af-inbox-title" type="text" placeholder="শিরোনাম" class="w-1/3 px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+            <input id="af-inbox-body" type="text" placeholder="নোটিস বার্তা" class="flex-1 px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+            <button type="button" onclick="admAddInboxNotice()" class="px-3 py-2 rounded-xl bg-sky-500 text-slate-950 font-extrabold shrink-0">যোগ</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-rose-200/80 block mb-1">FAQ ও নিয়মাবলি টেক্সট</label>
+          <textarea id="af-faq-text" rows="3" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white"></textarea>
+        </div>
+
+        <button type="button" onclick="admSaveFeaturesControl()" class="w-full py-3 rounded-2xl adm-alta-btn font-extrabold text-xs shadow-lg">
+          সব ২০ ফিচার ও র‍্যাঙ্কিং সেটিংস সেভ করুন ✓
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 5: SUPPORT TICKETS -->
+    <div id="apage-tickets" class="adm-page hidden p-4 space-y-3 text-xs">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ সাপোর্ট টিকিট:</strong> ইউজারদের পাঠানো টিকিটের রিপ্লাই দিন বা Solved মার্ক করুন।
+      </div>
+      <div id="adm-ticket-list" class="space-y-2.5"></div>
+    </div>
+
+    <!-- TAB 6: PACKAGES -->
+    <div id="apage-packages" class="adm-page hidden p-4 space-y-3">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ প্যাকেজ ম্যানেজার:</strong> প্যাকেজের দাম, দৈনিক কাজ, প্রতি কাজের আয়, উইথড্র দিন ও মেয়াদ পরিবর্তন করে সাথে সাথে সেভ করুন।
+      </div>
+      <div id="adm-pkg-list" class="space-y-3"></div>
+      <button type="button" onclick="admSavePackages()" class="w-full py-3.5 rounded-2xl adm-gold-btn font-extrabold text-xs shadow-lg">
+        সব প্যাকেজ পরিবর্তন সেভ করুন ✓
+      </button>
+    </div>
+
+    <!-- TAB 7: SETTINGS -->
+    <div id="apage-settings" class="adm-page hidden p-4 space-y-4 text-xs">
+      <div class="adm-note rounded-2xl p-3 text-[11px] leading-relaxed">
+        <strong>ℹ️ সিস্টেম সেটিংস:</strong> পেমেন্ট নম্বর, বোনাস রেট, রিচার্জ/সেন্ড মানি নিয়ম ও অ্যাডমিন পিন এখান থেকে নিয়ন্ত্রণ করা যায়।
+      </div>
+
+      <div class="adm-surface rounded-3xl p-4 space-y-3">
+        <p class="font-extrabold text-sm text-amber-300">💳 পেমেন্ট নম্বর ও মোড</p>
+        <select id="aset-pay-mode" class="w-full px-3.5 py-2.5 rounded-2xl bg-[#12050b] border border-rose-900/70 text-white font-bold">
+          <option value="trx">Manual TrxID Approval</option>
+          <option value="auto">Instant Auto Mode</option>
+        </select>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="text-rose-200/70 block mb-1">bKash</label>
+            <input id="aset-bkash" type="text" class="w-full px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">Nagad</label>
+            <input id="aset-nagad" type="text" class="w-full px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">Rocket</label>
+            <input id="aset-rocket" type="text" class="w-full px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-surface rounded-3xl p-4 space-y-3">
+        <p class="font-extrabold text-sm text-white">🎁 বোনাস ও লিমিট</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-rose-200/70 block mb-1">নতুন রেফার বোনাস (৳)</label>
+            <input id="aset-ref-new" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">রেফারার বোনাস (৳)</label>
+            <input id="aset-ref-inv" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">চেক-ইন বোনাস (৳)</label>
+            <input id="aset-chk-b" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">সর্বনিম্ন ডিপোজিট (৳)</label>
+            <input id="aset-min-dep" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">সর্বনিম্ন উত্তোলন (৳)</label>
+            <input id="aset-min-wd" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">সেন্ড মানি চার্জ (%)</label>
+            <input id="aset-p2p-fee" type="number" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-surface rounded-3xl p-4 space-y-3">
+        <p class="font-extrabold text-sm text-emerald-300">📱 মোবাইল রিচার্জ ও সেন্ড মানি কন্ট্রোল</p>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-rose-100">মোবাইল রিচার্জ চালু</span>
+          <input id="aset-rc-on" type="checkbox" class="w-4 h-4 accent-rose-500" />
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-rose-100">ClearPay সেন্ড মানি চালু</span>
+          <input id="aset-p2p-on" type="checkbox" class="w-4 h-4 accent-rose-500" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="text-rose-200/70 block mb-1">Min রিচার্জ</label>
+            <input id="aset-min-rc" type="number" class="w-full px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">Max রিচার্জ</label>
+            <input id="aset-max-rc" type="number" class="w-full px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+          <div>
+            <label class="text-rose-200/70 block mb-1">দৈনিক লিমিট</label>
+            <input id="aset-lim-rc" type="number" class="w-full px-2.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+        </div>
+      </div>
+
+      <div class="adm-surface rounded-3xl p-4 space-y-3">
+        <p class="font-extrabold text-sm text-sky-300">🔗 লিংক ও অ্যাডমিন পিন</p>
+        <div>
+          <label class="text-rose-200/70 block mb-1">টেলিগ্রাম সাপোর্ট লিংক</label>
+          <input id="aset-tg-url" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        </div>
+        <div>
+          <label class="text-rose-200/70 block mb-1">অফিশিয়াল চ্যানেল লিংক</label>
+          <input id="aset-ch-url" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        </div>
+        <div>
+          <label class="text-rose-200/70 block mb-1">নতুন অ্যাডমিন পিন</label>
+          <input id="aset-admin-pin" type="text" class="w-full px-3.5 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        </div>
+      </div>
+
+      <button type="button" onclick="admSaveSettings()" class="w-full py-3.5 rounded-2xl adm-alta-btn font-extrabold text-xs shadow-lg">
+        সব সেটিংস সংরক্ষণ করুন ✓
+      </button>
+    </div>
   </div>
 
-<!-- Firebase Compat SDKs -->
+  <!-- Admin Toast -->
+  <div id="adm-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl adm-gold-btn text-xs font-extrabold shadow-2xl adm-pop"></div>
+
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-  const ADMIN_ACCESS_PIN = "2009";
-
-  // ইউজার প্যানেলের (index.html) সাথে একই কনফিগারেশন ব্যবহার করুন
-  const FIREBASE_CONFIG = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+  const CP_CONFIG = {
+    apiKey: "AIzaSyCHFEq1OQcq1m2J0M_f7ITVqzGrOvwLTxU",
+    authDomain: "business-17ab7.firebaseapp.com",
+    databaseURL: "https://business-17ab7-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "business-17ab7",
+    storageBucket: "business-17ab7.firebasestorage.app",
+    messagingSenderId: "397563341236",
+    appId: "1:397563341236:web:4f852c626101c50bd12ae1",
+    measurementId: "G-SEHMYRN1L9"
   };
 
-  const INITIAL_STATE = {
+  const DEFAULT_PACKAGES = [
+    { id: "pol-500", name: "Silver Policy 500", price: 500, dailyAds: 3, adReward: 80, withdrawDays: 0, validityDays: 30 },
+    { id: "pol-800", name: "Silver Plus 800", price: 800, dailyAds: 4, adReward: 95, withdrawDays: 2, validityDays: 30 },
+    { id: "pol-1000", name: "Bronze Elite 1000", price: 1000, dailyAds: 5, adReward: 100, withdrawDays: 3, validityDays: 35 },
+    { id: "pol-1500", name: "Gold Policy 1500", price: 1500, dailyAds: 6, adReward: 120, withdrawDays: 4, validityDays: 45 },
+    { id: "pol-2000", name: "Gold Pro 2000", price: 2000, dailyAds: 8, adReward: 130, withdrawDays: 5, validityDays: 45 },
+    { id: "pol-3000", name: "Platinum Policy 3000", price: 3000, dailyAds: 10, adReward: 150, withdrawDays: 6, validityDays: 60 },
+    { id: "pol-5000", name: "Diamond Vault 5000", price: 5000, dailyAds: 12, adReward: 210, withdrawDays: 7, validityDays: 75 },
+    { id: "pol-10000", name: "Royal Crown 10000", price: 10000, dailyAds: 15, adReward: 350, withdrawDays: 10, validityDays: 90 }
+  ];
+
+  const DEFAULT_ART_RANKS = [
+    { name: "Tanvir H***", uid: "CP84210", refCount: 28, earned: 2800 },
+    { name: "Nusrat J***", uid: "CP51904", refCount: 21, earned: 2100 },
+    { name: "Rafiul K***", uid: "CP39012", refCount: 16, earned: 1600 },
+    { name: "Mim A***", uid: "CP77231", refCount: 12, earned: 1200 },
+    { name: "Sajib M***", uid: "CP61095", refCount: 9, earned: 900 }
+  ];
+
+  let admDb = null;
+  let admState = {
+    adminPin: "1234",
     settings: {
-      notice: "WORK JOB প্ল্যাটফর্মে স্বাগতম! লগইন বোনাস ১০০ টাকা, সর্বনিম্ন প্যাকেজ ৫০০ টাকা (দিনে ৩টি অ্যাড × ১০০ টাকা = ৩০০ টাকা) এবং সর্বনিম্ন উত্তোলন ৮০০ টাকা।",
-      loginBonus: 100,
+      notice: "ClearPay ওয়ালেটে স্বাগতম! নতুন রেফারে ৳২০০ ও রেফারারে ৳১০০ বোনাস, নিয়মিত কাজ ও দ্রুত পেমেন্ট।",
+      globalPopupAnnouncement: "",
+      maintenanceMode: false,
+      maintenanceMessage: "ClearPay সিস্টেম আপডেট ও রক্ষণাবেক্ষণ কাজ চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।",
+      telegramSupportUrl: "https://t.me/telegram",
+      telegramSupportText: "লগইন সমস্যা বা সাপোর্ট? টেলিগ্রামে যোগাযোগ করুন",
+      channelUrl: "https://t.me/telegram",
+      newUserReferBonus: 200,
+      referrerBonus: 100,
+      dailyCheckinBonus: 15,
+      luckyBoxEnabled: true,
+      luckyBoxMin: 5,
+      luckyBoxMax: 30,
+      p2pEnabled: true,
+      p2pFeePercent: 0,
+      minDeposit: 500,
       minWithdraw: 800,
       adReward: 100,
-      autoFeedEnabled: true,
-      paymentNumbers: {
-        bkash: "01700000000",
-        nagad: "01800000000",
-        rocket: "01900000000"
-      }
+      liveFeedEnabled: true,
+      liveFeedSpeedSec: 6,
+      rechargeEnabled: true,
+      minRecharge: 20,
+      maxRecharge: 500,
+      dailyRechargeLimit: 3,
+      paymentMode: "trx",
+      paymentNumbers: { bkash: "01700000000", nagad: "01800000000", rocket: "01900000000" },
+      vaultEnabled: true,
+      vaultProfitPercent: 10,
+      promoEnabled: true,
+      promoCodes: { CLEAR10: 10, VIP25: 25 },
+      spinEnabled: true,
+      spinRewards: [5, 10, 15, 20, 25, 50],
+      missionEnabled: true,
+      missionBonus: 20,
+      flashEnabled: true,
+      flashBonus: 15,
+      streakEnabled: true,
+      streakBonus: 25,
+      leaderboardEnabled: true,
+      artificialLeaderboard: DEFAULT_ART_RANKS,
+      teamListEnabled: true,
+      rankCardEnabled: true,
+      channelEnabled: true,
+      earningBoxEnabled: true,
+      receiptEnabled: true,
+      receiptFooter: "ClearPay Digital Wallet — নিরাপদ ও দ্রুত লেনদেন রেকর্ড",
+      inboxEnabled: true,
+      inboxNotices: [{ title: "ClearPay ওয়ালেটে স্বাগতম", body: "নতুন রেফারে বোনাস, ডেইলি চেক-ইন, স্পিন ও প্যাকেজ ক্লেইম চালু রয়েছে।" }],
+      ticketEnabled: true,
+      passwordChangeEnabled: true,
+      bookmarkEnabled: true,
+      faqEnabled: true,
+      faqText: "১. সর্বনিম্ন ডিপোজিট ৳৫০০ ও উত্তোলন ৳৮০০।\n২. প্যাকেজ ক্লেইম প্রতিদিন সময়মতো করুন, মিস করলে প্যাকেজ লক হতে পারে।\n৩. রিচার্জ বা উইথড্র বাতিল হলে টাকা ব্যালেন্সে রিফান্ড হবে।",
+      prefEnabled: true
     },
-    packages: [
-      { id: "p-500", name: "Starter 500", price: 500, dailyAds: 3, adReward: 100, withdrawEveryDays: 2, validityDays: 30 },
-      { id: "p-1000", name: "Growth 1000", price: 1000, dailyAds: 6, adReward: 100, withdrawEveryDays: 2, validityDays: 45 },
-      { id: "p-2000", name: "Pro 2000", price: 2000, dailyAds: 10, adReward: 100, withdrawEveryDays: 1, validityDays: 60 },
-      { id: "p-5000", name: "VIP 5000", price: 5000, dailyAds: 18, adReward: 100, withdrawEveryDays: 1, validityDays: 90 }
-    ],
+    packages: DEFAULT_PACKAGES,
     users: {},
     requests: {},
-    liveFeed: []
+    tickets: {}
   };
 
-  let db = null;
-  let isLiveDb = false;
-  let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+  let admReqFilter = "Pending";
+  let admLockedActions = {};
 
-  function unlockAdmin() {
-    const pin = document.getElementById("admin-pin-input").value.trim();
-    if (pin !== ADMIN_ACCESS_PIN) {
-      alert("ভুল পিন! সঠিক লগইন কোড দিন।");
-      return;
-    }
-    sessionStorage.setItem("wj_admin_unlocked", "1");
-    document.getElementById("admin-pin-input").value = "";
-    syncAdminView();
+  function admToast(msg) {
+    const t = document.getElementById("adm-toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.add("hidden"), 2500);
   }
 
-  function lockAdmin() {
-    sessionStorage.removeItem("wj_admin_unlocked");
-    syncAdminView();
-  }
+  function admInit() {
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(CP_CONFIG);
+      admDb = firebase.database();
 
-  function syncAdminView() {
-    const unlocked = sessionStorage.getItem("wj_admin_unlocked") === "1";
-    document.getElementById("admin-lock-screen").classList.toggle("hidden", unlocked);
-    document.getElementById("admin-dashboard").classList.toggle("hidden", !unlocked);
-    if (unlocked) renderAdminPanel();
-  }
-
-  function initAdminDb() {
-    if (FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
-      firebase.initializeApp(FIREBASE_CONFIG);
-      db = firebase.database();
-      isLiveDb = true;
-      document.getElementById("db-mode-badge").textContent = "Firebase Realtime Sync • Live Connected";
-
-      db.ref("workjob_system").on("value", (snap) => {
-        const remote = snap.val();
-        if (remote) {
-          state = {
-            ...INITIAL_STATE,
-            ...remote,
-            settings: {
-              ...INITIAL_STATE.settings,
-              ...(remote.settings || {}),
-              paymentNumbers: {
-                ...INITIAL_STATE.settings.paymentNumbers,
-                ...((remote.settings && remote.settings.paymentNumbers) || {})
-              }
-            }
-          };
-          renderAdminPanel();
-        }
+      admDb.ref("trustpolicy_system/adminPin").on("value", (s) => {
+        if (s.val()) admState.adminPin = String(s.val());
+        else admDb.ref("trustpolicy_system/adminPin").set(admState.adminPin);
       });
-    } else {
-      const local = localStorage.getItem("wj_system_state");
-      if (local) state = JSON.parse(local);
-      else localStorage.setItem("wj_system_state", JSON.stringify(INITIAL_STATE));
-      renderAdminPanel();
+
+      admDb.ref("trustpolicy_system/settings").on("value", (s) => {
+        if (s.val()) {
+          admState.settings = {
+            ...admState.settings,
+            ...s.val(),
+            paymentNumbers: { ...admState.settings.paymentNumbers, ...(s.val().paymentNumbers || {}) },
+            artificialLeaderboard: Array.isArray(s.val().artificialLeaderboard) ? s.val().artificialLeaderboard : admState.settings.artificialLeaderboard
+          };
+        }
+        admFillForms();
+        admRenderArtRanks();
+      });
+
+      admDb.ref("trustpolicy_system/packages").on("value", (s) => {
+        const p = s.val();
+        if (Array.isArray(p) && p.length) admState.packages = p;
+        else if (p && typeof p === "object") admState.packages = Object.values(p);
+        admRenderPackages();
+      });
+
+      admDb.ref("trustpolicy_system/users").on("value", (s) => {
+        admState.users = s.val() || {};
+        admRenderStats();
+        admRenderUsers();
+      });
+
+      admDb.ref("trustpolicy_system/requests").on("value", (s) => {
+        admState.requests = s.val() || {};
+        admRenderStats();
+        admRenderRequests();
+      });
+
+      admDb.ref("trustpolicy_system/tickets").on("value", (s) => {
+        admState.tickets = s.val() || {};
+        admRenderTickets();
+      });
+    } catch (e) {}
+
+    if (sessionStorage.getItem("adm_auth") === "1") {
+      document.getElementById("adm-gate").classList.add("hidden");
+      document.getElementById("adm-panel").classList.remove("hidden");
+      admFillForms();
+      admRenderAll();
     }
-    syncAdminView();
   }
 
-  function commitAdminState(nextState) {
-    state = nextState;
-    if (isLiveDb && db) {
-      db.ref("workjob_system").set(state);
+  function admLogin() {
+    const typed = document.getElementById("adm-pin-input").value.trim();
+    const err = document.getElementById("adm-gate-err");
+    if (typed === String(admState.adminPin || "1234")) {
+      sessionStorage.setItem("adm_auth", "1");
+      err.classList.add("hidden");
+      document.getElementById("adm-gate").classList.add("hidden");
+      document.getElementById("adm-panel").classList.remove("hidden");
+      admFillForms();
+      admRenderAll();
     } else {
-      localStorage.setItem("wj_system_state", JSON.stringify(state));
-      renderAdminPanel();
+      err.textContent = "ভুল অ্যাডমিন পিন! আবার চেষ্টা করুন।";
+      err.classList.remove("hidden");
     }
   }
 
-  function switchAdminSection(secName) {
-    document.querySelectorAll(".admin-sec").forEach((s) => s.classList.add("hidden"));
-    document.getElementById("sec-" + secName)?.classList.remove("hidden");
+  function admLogout() {
+    sessionStorage.removeItem("adm_auth");
+    document.getElementById("adm-panel").classList.add("hidden");
+    document.getElementById("adm-gate").classList.remove("hidden");
+    document.getElementById("adm-pin-input").value = "";
+  }
 
-    document.querySelectorAll(".sec-tab").forEach((b) => {
-      const isActive = b.getAttribute("data-sec") === secName;
-      b.className = isActive
-        ? "sec-tab px-3.5 py-1.5 rounded-lg bg-white text-[#3d0854]"
-        : "sec-tab px-3.5 py-1.5 rounded-lg text-purple-100 hover:bg-white/10";
+  function admTab(name) {
+    document.querySelectorAll(".adm-page").forEach((el) => el.classList.add("hidden"));
+    document.getElementById("apage-" + name)?.classList.remove("hidden");
+    ["requests", "users", "notices", "features", "tickets", "packages", "settings"].forEach((k) => {
+      const btn = document.getElementById("atab-" + k);
+      if (!btn) return;
+      btn.className = k === name
+        ? "px-3.5 py-2 rounded-xl adm-alta-btn shrink-0"
+        : "px-3.5 py-2 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0";
     });
   }
 
-  // =========================================================================
-  // Auto Live Payment Toggle
-  // =========================================================================
-  function toggleAutoPaymentFeed() {
-    const current = state.settings?.autoFeedEnabled !== false;
-    const nextSettings = { ...state.settings, autoFeedEnabled: !current };
-    commitAdminState({ ...state, settings: nextSettings });
+  function admRenderAll() {
+    admRenderStats();
+    admRenderRequests();
+    admRenderUsers();
+    admRenderArtRanks();
+    admRenderTickets();
+    admRenderPackages();
   }
 
-  // =========================================================================
-  // Requests Approve / Reject
-  // =========================================================================
-  function handleRequestAction(reqId, decision) {
-    const reqs = { ...(state.requests || {}) };
-    const req = reqs[reqId];
-    if (!req || req.status !== "Pending") return;
+  function admRenderStats() {
+    const users = Object.values(admState.users || {});
+    const reqs = Object.values(admState.requests || {});
+    const pending = reqs.filter((r) => r.status === "Pending").length;
+    const totalDep = users.reduce((a, u) => a + Number(u.deposited || 0), 0);
+    const totalWd = users.reduce((a, u) => a + Number(u.withdrawn || 0), 0);
 
-    const users = { ...(state.users || {}) };
-    const u = users[req.userPhone];
-
-    if (decision === "Approved" && u) {
-      const amt = Number(req.amount || 0);
-      if (req.type === "deposit") {
-        u.balance = Number(u.balance || 0) + amt;
-        u.deposited = Number(u.deposited || 0) + amt;
-      } else if (req.type === "withdraw") {
-        if (Number(u.balance || 0) < amt) {
-          alert("ইউজারের ব্যালেন্সে পর্যাপ্ত টাকা নেই।");
-          return;
-        }
-        u.balance = Number(u.balance || 0) - amt;
-        u.withdrawn = Number(u.withdrawn || 0) + amt;
-      }
-      users[req.userPhone] = u;
-    }
-
-    reqs[reqId] = { ...req, status: decision };
-
-    const liveFeed = decision === "Approved"
-      ? [
-          {
-            name: req.userName,
-            label: `${req.type === "deposit" ? "ডিপোজিট" : "উত্তোলন"} (${req.method})`,
-            phone: String(req.userPhone).slice(0, 3) + "****" + String(req.userPhone).slice(-2),
-            amount: req.amount,
-            type: req.type === "deposit" ? "in" : "out",
-            ago: "এইমাত্র"
-          },
-          ...(state.liveFeed || [])
-        ].slice(0, 12)
-      : (state.liveFeed || []);
-
-    commitAdminState({ ...state, users, requests: reqs, liveFeed });
+    document.getElementById("st-users").textContent = users.length;
+    document.getElementById("st-pending").textContent = pending;
+    document.getElementById("st-dep").textContent = "৳" + totalDep.toLocaleString("en-BD");
+    document.getElementById("st-wd").textContent = "৳" + totalWd.toLocaleString("en-BD");
   }
 
-  // =========================================================================
-  // Packages Add / Edit / Delete
-  // =========================================================================
-  function addNewPackage() {
-    const name = document.getElementById("new-pkg-name").value.trim();
-    const price = Number(document.getElementById("new-pkg-price").value);
-    const dailyAds = Number(document.getElementById("new-pkg-ads").value);
-    const adReward = Number(document.getElementById("new-pkg-reward").value || 100);
-    const withdrawEveryDays = Number(document.getElementById("new-pkg-wd-days").value || 2);
+  function admSetReqFilter(f) {
+    admReqFilter = f;
+    ["Pending", "deposit", "withdraw", "recharge", "transfer", "ALL"].forEach((k) => {
+      const btn = document.getElementById("rf-" + k);
+      if (!btn) return;
+      btn.className = k === f
+        ? "px-3 py-1.5 rounded-xl adm-alta-btn shrink-0"
+        : "px-3 py-1.5 rounded-xl bg-[#1d0c15] text-rose-200 shrink-0";
+    });
+    admRenderRequests();
+  }
 
-    if (!name || !price || price < 500 || !dailyAds) {
-      alert("প্যাকেজের নাম, সর্বনিম্ন ৫০০ টাকা দাম এবং দৈনিক অ্যাড সংখ্যা সঠিকভাবে দিন।");
+  function admRenderRequests() {
+    const list = document.getElementById("adm-req-list");
+    if (!list) return;
+    const items = Object.values(admState.requests || {})
+      .filter((r) => {
+        if (admReqFilter === "Pending") return r.status === "Pending";
+        if (admReqFilter === "ALL") return true;
+        return r.type === admReqFilter;
+      })
+      .reverse();
+
+    list.innerHTML = items.length ? items.map((r) => {
+      const lbl = r.type === "deposit" ? "ডিপোজিট" : r.type === "recharge" ? "মোবাইল রিচার্জ" : r.type === "transfer" ? "সেন্ড মানি" : "উত্তোলন";
+      const locked = Boolean(admLockedActions[r.id]);
+      return `
+        <div class="adm-surface rounded-2xl p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-white">${lbl} • <span class="text-amber-300">৳${Number(r.amount).toLocaleString("en-BD")}</span></p>
+              <p class="text-rose-200/80 mt-0.5">${r.userName} (${r.userUid}) • ${r.method}</p>
+              <p class="text-[11px] text-rose-200/60">Ref: <strong>${r.ref}</strong> • ${r.createdAt || ""}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+              r.status === "Approved" ? "bg-emerald-500/15 text-emerald-300" : r.status === "Rejected" ? "bg-rose-500/20 text-rose-300" : "bg-amber-400/15 text-amber-300"
+            }">${r.status}</span>
+          </div>
+          ${r.status === "Pending" ? `
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" ${locked ? "disabled" : ""} onclick="admDecideReq('${r.id}', 'Approved')" class="py-2 rounded-xl bg-emerald-600 text-white font-extrabold">✓ Approve</button>
+              <button type="button" ${locked ? "disabled" : ""} onclick="admDecideReq('${r.id}', 'Rejected')" class="py-2 rounded-xl bg-rose-600 text-white font-extrabold">✕ Reject & Refund</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("") : `<p class="text-center text-xs text-rose-200/60 py-8">কোনো রিকোয়েস্ট পাওয়া যায়নি।</p>`;
+  }
+
+  function admDecideReq(reqId, decision) {
+    if (!admDb || admLockedActions[reqId]) return;
+    admLockedActions[reqId] = true;
+    admRenderRequests();
+
+    const r = (admState.requests || {})[reqId];
+    if (!r || r.status !== "Pending") {
+      delete admLockedActions[reqId];
       return;
     }
 
-    const nextPkgs = [
-      ...(state.packages || []),
-      {
-        id: "pkg-" + Date.now(),
-        name,
-        price,
-        dailyAds,
-        adReward,
-        withdrawEveryDays,
-        validityDays: 30
-      }
-    ];
+    const uKey = r.userKey;
+    const amt = Number(r.amount || 0);
+    const uRef = admDb.ref("trustpolicy_system/users/" + uKey);
+    const rRef = admDb.ref("trustpolicy_system/requests/" + reqId);
 
-    document.getElementById("new-pkg-name").value = "";
-    document.getElementById("new-pkg-price").value = "";
-    document.getElementById("new-pkg-ads").value = "";
-    document.getElementById("new-pkg-wd-days").value = "";
-
-    commitAdminState({ ...state, packages: nextPkgs });
-    alert("নতুন প্যাকেজ যুক্ত হয়েছে!");
-  }
-
-  function updateExistingPackage(pkgId) {
-    const price = Number(document.getElementById(`pkg-price-${pkgId}`).value);
-    const dailyAds = Number(document.getElementById(`pkg-ads-${pkgId}`).value);
-    const adReward = Number(document.getElementById(`pkg-reward-${pkgId}`).value);
-    const withdrawEveryDays = Number(document.getElementById(`pkg-wd-${pkgId}`).value);
-
-    const nextPkgs = (state.packages || []).map((p) =>
-      p.id === pkgId ? { ...p, price, dailyAds, adReward, withdrawEveryDays } : p
-    );
-
-    commitAdminState({ ...state, packages: nextPkgs });
-    alert("প্যাকেজের তথ্য আপডেট হয়েছে!");
-  }
-
-  function deletePackage(pkgId) {
-    if (!confirm("আপনি কি এই প্যাকেজটি মুছে ফেলতে চান?")) return;
-    const nextPkgs = (state.packages || []).filter((p) => p.id !== pkgId);
-    commitAdminState({ ...state, packages: nextPkgs });
-  }
-
-  // =========================================================================
-  // Settings Save & User Balance Adjustment
-  // =========================================================================
-  function saveAdminSettings() {
-    const bkash = document.getElementById("cfg-bkash").value.trim();
-    const nagad = document.getElementById("cfg-nagad").value.trim();
-    const rocket = document.getElementById("cfg-rocket").value.trim();
-    const loginBonus = Number(document.getElementById("cfg-bonus").value ?? 100);
-    const minWithdraw = Number(document.getElementById("cfg-min-wd").value ?? 800);
-    const autoFeedEnabled = document.getElementById("cfg-autofeed").value === "true";
-    const notice = document.getElementById("cfg-notice").value.trim();
-
-    const nextSettings = {
-      ...state.settings,
-      loginBonus,
-      minWithdraw,
-      autoFeedEnabled,
-      notice,
-      paymentNumbers: { bkash, nagad, rocket }
+    const finalize = () => {
+      delete admLockedActions[reqId];
+      admToast(decision === "Approved" ? "রিকোয়েস্ট অনুমোদিত হয়েছে" : "রিকোয়েস্ট বাতিল ও রিফান্ড হয়েছে");
     };
 
-    commitAdminState({ ...state, settings: nextSettings });
-    alert("সব সেটিংস সংরক্ষণ করা হয়েছে এবং ইউজার প্যানেলে সিঙ্ক হয়েছে!");
+    if (r.type === "deposit") {
+      if (decision === "Approved") {
+        uRef.transaction((u) => u ? ({
+          ...u,
+          balance: Number(u.balance || 0) + amt,
+          deposited: Number(u.deposited || 0) + amt
+        }) : u).then(() => rRef.update({ status: "Approved" })).finally(finalize);
+      } else {
+        rRef.update({ status: "Rejected" }).finally(finalize);
+      }
+    } else if (r.type === "withdraw" || r.type === "recharge") {
+      if (decision === "Approved") {
+        const patch = r.type === "withdraw" ? (u) => u ? ({ ...u, withdrawn: Number(u.withdrawn || 0) + amt }) : u : null;
+        const p = patch ? uRef.transaction(patch) : Promise.resolve();
+        p.then(() => rRef.update({ status: "Approved" })).finally(finalize);
+      } else {
+        uRef.transaction((u) => u ? ({
+          ...u,
+          balance: Number(u.balance || 0) + amt
+        }) : u).then(() => rRef.update({ status: "Rejected", refunded: true })).finally(finalize);
+      }
+    } else {
+      rRef.update({ status: decision }).finally(finalize);
+    }
   }
 
-  function adjustUserBalance(phone) {
-    const users = { ...(state.users || {}) };
-    const u = users[phone];
-    if (!u) return;
+  function admRenderUsers() {
+    const list = document.getElementById("adm-user-list");
+    if (!list) return;
+    const q = (document.getElementById("adm-user-search")?.value || "").trim().toLowerCase();
+    const users = Object.values(admState.users || {}).filter((u) => {
+      if (!q) return true;
+      return String(u.name || "").toLowerCase().includes(q)
+        || String(u.uid || "").toLowerCase().includes(q)
+        || String(u.email || "").toLowerCase().includes(q)
+        || String(u.phone || "").toLowerCase().includes(q);
+    });
 
-    const delta = Number(prompt(`${u.name} (${phone}) -এর ব্যালেন্সে কত টাকা যোগ বা বিয়োগ করতে চান? (যেমন: 500 বা -200)`));
-    if (!delta || Number.isNaN(delta)) return;
+    list.innerHTML = users.length ? users.map((u) => {
+      const isBlk = Boolean(u.blocked || u.accountStatus === "blocked" || u.accountStatus === "suspended");
+      return `
+        <div class="adm-surface rounded-3xl p-4 space-y-3 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-sm text-white">${u.name || "Member"} <span class="text-amber-300">(${u.uid || "CP00000"})</span></p>
+              <p class="text-[11px] text-rose-200/75">${u.email || ""} ${u.phone ? "• " + u.phone : ""}</p>
+              <p class="text-[11px] text-emerald-300 font-bold mt-0.5">ব্যালেন্স: ৳${Number(u.balance || 0).toFixed(2)} • প্যাকেজ: ${u.activePackageName || "নেই"}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isBlk ? "bg-rose-500/25 text-rose-300" : "bg-emerald-500/15 text-emerald-300"}">
+              ${isBlk ? "Blocked" : "Active"}
+            </span>
+          </div>
 
-    u.balance = Math.max(0, Number(u.balance || 0) + delta);
-    users[phone] = u;
-    commitAdminState({ ...state, users });
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ubal-${u.userKey}" type="number" placeholder="নতুন ব্যালেন্স (৳)" value="${Number(u.balance || 0)}" class="px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white font-bold" />
+            <input id="utier-${u.userKey}" type="text" placeholder="কাস্টম ব্যাজ" value="${u.customTierBadge || ""}" class="px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+          </div>
+
+          <input id="umsg-${u.userKey}" type="text" placeholder="ব্যক্তিগত বার্তা পাঠান..." value="${u.adminDirectMessage || ""}" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+
+          <input id="ublk-reason-${u.userKey}" type="text" placeholder="ব্লক/সাসপেন্ড করার কারণ..." value="${u.blockReason || ""}" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" onclick="admSaveUserEdit('${u.userKey}')" class="px-3 py-2 rounded-xl adm-gold-btn font-extrabold">সেভ ✓</button>
+            <button type="button" onclick="admToggleUserBlock('${u.userKey}', ${!isBlk})" class="px-3 py-2 rounded-xl ${isBlk ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"} font-extrabold">
+              ${isBlk ? "আনব্লক করুন" : "ব্লক করুন"}
+            </button>
+            <button type="button" onclick="admWipeRefreshUser('${u.userKey}')" class="px-3 py-2 rounded-xl bg-[#12050b] border border-amber-400/40 text-amber-300 font-extrabold">
+              ↺ ওয়াইপ রিফ্রেশ (৳0)
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("") : `<p class="text-center text-xs text-rose-200/60 py-8">কোনো ইউজার নেই।</p>`;
   }
 
-  // =========================================================================
-  // Render Admin Dashboard
-  // =========================================================================
-  function renderAdminPanel() {
-    const usersArr = Object.values(state.users || {});
-    const reqsArr = Object.values(state.requests || {}).reverse();
+  function admSaveUserEdit(key) {
+    if (!admDb) return;
+    const bal = Number(document.getElementById("ubal-" + key).value);
+    const tier = document.getElementById("utier-" + key).value.trim();
+    const msg = document.getElementById("umsg-" + key).value.trim();
+    const reason = document.getElementById("ublk-reason-" + key).value.trim();
+    admDb.ref("trustpolicy_system/users/" + key).update({
+      balance: isNaN(bal) ? 0 : bal,
+      customTierBadge: tier,
+      adminDirectMessage: msg,
+      blockReason: reason
+    }).then(() => admToast("ইউজার তথ্য আপডেট হয়েছে"));
+  }
 
-    const pendingCount = reqsArr.filter((r) => r.status === "Pending").length;
-    const approvedDepSum = reqsArr
-      .filter((r) => r.type === "deposit" && r.status === "Approved")
-      .reduce((acc, r) => acc + Number(r.amount || 0), 0);
-    const approvedWdSum = reqsArr
-      .filter((r) => r.type === "withdraw" && r.status === "Approved")
-      .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+  function admToggleUserBlock(key, nextBlocked) {
+    if (!admDb) return;
+    const reason = document.getElementById("ublk-reason-" + key)?.value.trim() || "অ্যাডমিন কর্তৃক অ্যাকাউন্ট স্থগিত করা হয়েছে।";
+    admDb.ref("trustpolicy_system/users/" + key).update({
+      blocked: Boolean(nextBlocked),
+      accountStatus: nextBlocked ? "blocked" : "active",
+      blockReason: nextBlocked ? reason : ""
+    }).then(() => admToast(nextBlocked ? "ইউজার ব্লক করা হয়েছে" : "ইউজার আনব্লক করা হয়েছে"));
+  }
 
-    document.getElementById("stat-total-users").textContent = usersArr.length;
-    document.getElementById("stat-pending-reqs").textContent = pendingCount;
-    document.getElementById("stat-approved-dep").textContent = "৳" + approvedDepSum.toLocaleString("en-BD");
-    document.getElementById("stat-approved-wd").textContent = "৳" + approvedWdSum.toLocaleString("en-BD");
+  function admWipeRefreshUser(key) {
+    if (!admDb) return;
+    const curr = (admState.users || {})[key] || {};
+    admDb.ref("trustpolicy_system/users/" + key).set({
+      userKey: key,
+      uid: curr.uid || ("CP" + Math.floor(10000 + Math.random() * 89999)),
+      name: curr.name || "Member",
+      email: curr.email || "",
+      balance: 0,
+      deposited: 0,
+      withdrawn: 0,
+      referCount: 0,
+      referEarned: 0,
+      activePackageId: null,
+      activePackageName: "কোনো প্যাকেজ নেই",
+      ownedPackages: {},
+      dailyAdsLimit: 0,
+      adsCompletedToday: 0,
+      blocked: false,
+      accountStatus: "active",
+      blockReason: "",
+      resetPending: true
+    }).then(() => admToast("ইউজার ওয়াইপ রিফ্রেশ (৳0) সম্পন্ন হয়েছে"));
+  }
 
-    const feedOn = state.settings?.autoFeedEnabled !== false;
-    const toggleBtn = document.getElementById("auto-feed-toggle-btn");
-    toggleBtn.textContent = feedOn ? "অটো লাইভ পেমেন্ট: ON" : "অটো লাইভ পেমেন্ট: OFF";
-    toggleBtn.className = feedOn
-      ? "px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-extrabold shadow"
-      : "px-3.5 py-2 rounded-xl bg-rose-500 text-white text-xs font-extrabold shadow";
+  function admApplyPresetNotice(kind) {
+    const presets = {
+      deposit: "ClearPay-তে দ্রুত ডিপোজিট চালু আছে! bKash, Nagad বা Rocket দিয়ে জমা দিয়ে প্যাকেজ সক্রিয় করুন।",
+      withdraw: "ClearPay উত্তোলন নিয়মিত প্রক্রিয়ায় চলছে। সর্বনিম্ন সীমা পূরণ হলে দ্রুত রিকোয়েস্ট পাঠান।",
+      recharge: "ClearPay মোবাইল রিচার্জ চালু আছে! যেকোনো অপারেটরে দ্রুত রিচার্জ সুবিধা উপভোগ করুন।",
+      offer: "নতুন রেফারে বোনাস, ডেইলি চেক-ইন, স্পিন ও ফ্ল্যাশ অফার চালু রয়েছে—আজই যুক্ত থাকুন!"
+    };
+    document.getElementById("adm-notice").value = presets[kind] || admState.settings.notice;
+    admToast("টেমপ্লেট বসানো হয়েছে, সেভ করুন");
+  }
 
-    // Requests List
-    document.getElementById("admin-requests-list").innerHTML = reqsArr.length === 0
-      ? `<div class="panel-card rounded-2xl p-8 text-center text-xs text-slate-400">এখনো কোনো ডিপোজিট বা উত্তোলনের রিকোয়েস্ট আসেনি।</div>`
-      : reqsArr.map((r) => `
-          <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
-                  r.type === "deposit" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
-                }">
-                  ${r.type === "deposit" ? "ডিপোজিট" : "উত্তোলন"}
-                </span>
-                <span class="font-bold text-sm text-slate-900">${r.userName}</span>
-                <span class="text-xs text-slate-500">(${r.userPhone} • ${r.userUid})</span>
-              </div>
-              <p class="text-xs text-slate-600">
-                মাধ্যম: <strong>${r.method}</strong> • ${r.type === "deposit" ? "TrxID" : "Personal নম্বর"}: <strong>${r.ref}</strong> • সময়: ${r.createdAt}
-              </p>
-            </div>
+  function admSaveNotices() {
+    if (!admDb) return;
+    admDb.ref("trustpolicy_system/settings").update({
+      notice: document.getElementById("adm-notice").value.trim(),
+      globalPopupAnnouncement: document.getElementById("adm-global-popup").value.trim(),
+      maintenanceMode: document.getElementById("adm-maint-mode").checked,
+      maintenanceMessage: document.getElementById("adm-maint-msg").value.trim()
+    }).then(() => admToast("নোটিস ও পপআপ সংরক্ষিত হয়েছে"));
+  }
 
-            <div class="flex items-center gap-3">
-              <span class="text-base font-extrabold text-[#3d0854]">৳${Number(r.amount).toLocaleString("en-BD")}</span>
-              ${
-                r.status === "Pending"
-                  ? `
-                    <button onclick="handleRequestAction('${r.id}', 'Approved')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">
-                      Approve
-                    </button>
-                    <button onclick="handleRequestAction('${r.id}', 'Rejected')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow">
-                      Reject
-                    </button>
-                  `
-                  : `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${
-                      r.status === "Approved" ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
-                    }">${r.status}</span>`
-              }
-            </div>
-          </div>
-        `).join("");
-
-    // Packages List
-    document.getElementById("admin-packages-list").innerHTML = (state.packages || []).map((p) => `
-      <div class="panel-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="font-extrabold text-sm text-[#3d0854]">${p.name}</h4>
-          <button onclick="deletePackage('${p.id}')" class="text-xs font-bold text-rose-600 hover:underline">মুছুন</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 text-xs">
-          <div>
-            <label class="text-slate-500 block mb-0.5">প্যাকেজের দাম (৳)</label>
-            <input id="pkg-price-${p.id}" type="number" value="${p.price}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
-          </div>
-          <div>
-            <label class="text-slate-500 block mb-0.5">দৈনিক অ্যাড সংখ্যা</label>
-            <input id="pkg-ads-${p.id}" type="number" value="${p.dailyAds}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
-          </div>
-          <div>
-            <label class="text-slate-500 block mb-0.5">প্রতি অ্যাড আয় (৳)</label>
-            <input id="pkg-reward-${p.id}" type="number" value="${p.adReward}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
-          </div>
-          <div>
-            <label class="text-slate-500 block mb-0.5">উত্তোলন দিন পরপর</label>
-            <input id="pkg-wd-${p.id}" type="number" value="${p.withdrawEveryDays}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-bold" />
-          </div>
-        </div>
-        <button onclick="updateExistingPackage('${p.id}')" class="w-full py-2.5 rounded-xl admin-btn text-white text-xs font-bold">
-          পরিবর্তন সেভ করুন
-        </button>
+  function admRenderArtRanks() {
+    const box = document.getElementById("adm-art-rank-list");
+    if (!box) return;
+    const arr = admState.settings.artificialLeaderboard || [];
+    box.innerHTML = arr.map((item, idx) => `
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/60">
+        <span><strong>#${idx + 1}</strong> ${item.name} (${item.uid}) — <strong class="text-emerald-300">${item.refCount} রেফার</strong></span>
+        <button type="button" onclick="admDelArtRank(${idx})" class="px-2 py-0.5 rounded bg-rose-600/30 text-rose-200 font-extrabold text-[10px]">মুছুন</button>
       </div>
     `).join("");
-
-    // Settings Form Fill
-    const nums = state.settings?.paymentNumbers || {};
-    document.getElementById("cfg-bkash").value = nums.bkash || "";
-    document.getElementById("cfg-nagad").value = nums.nagad || "";
-    document.getElementById("cfg-rocket").value = nums.rocket || "";
-    document.getElementById("cfg-bonus").value = state.settings?.loginBonus ?? 100;
-    document.getElementById("cfg-min-wd").value = state.settings?.minWithdraw ?? 800;
-    document.getElementById("cfg-autofeed").value = String(feedOn);
-    document.getElementById("cfg-notice").value = state.settings?.notice || "";
-
-    // Users List
-    document.getElementById("admin-users-list").innerHTML = usersArr.length === 0
-      ? `<div class="panel-card rounded-2xl p-8 text-center text-xs text-slate-400">এখনো কোনো ইউজার রেজিস্ট্রেশন করেনি।</div>`
-      : usersArr.map((u) => `
-          <div class="panel-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div>
-              <p class="font-extrabold text-sm text-slate-900">${u.name} <span class="text-purple-700">(${u.uid})</span></p>
-              <p class="text-slate-500 mt-0.5">নম্বর: <strong>${u.phone}</strong> • প্যাকেজ: <strong>${u.activePackageName || "নেই"}</strong> • ডিপোজিট: <strong>৳${Number(u.deposited || 0)}</strong></p>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-sm font-extrabold text-emerald-700">ব্যালেন্স: ৳${Number(u.balance || 0).toFixed(2)}</span>
-              <button onclick="adjustUserBalance('${u.phone}')" class="px-3 py-2 rounded-xl bg-purple-100 text-[#3d0854] font-extrabold">
-                ব্যালেন্স এডিট
-              </button>
-            </div>
-          </div>
-        `).join("");
   }
 
-  initAdminDb();
+  function admAddArtificialRank() {
+    if (!admDb) return;
+    const name = document.getElementById("af-art-name").value.trim();
+    const uid = document.getElementById("af-art-uid").value.trim().toUpperCase() || ("CP" + Math.floor(10000 + Math.random() * 89999));
+    const refCount = Number(document.getElementById("af-art-ref").value || 10);
+    if (!name) return admToast("নাম লিখুন");
+    const next = [...(admState.settings.artificialLeaderboard || []), { name, uid, refCount, earned: refCount * 100 }];
+    admDb.ref("trustpolicy_system/settings/artificialLeaderboard").set(next).then(() => {
+      document.getElementById("af-art-name").value = "";
+      document.getElementById("af-art-uid").value = "";
+      document.getElementById("af-art-ref").value = "";
+      admToast("আর্টিফিশিয়াল ইউজার যুক্ত হয়েছে");
+    });
+  }
+
+  function admDelArtRank(idx) {
+    if (!admDb) return;
+    const next = (admState.settings.artificialLeaderboard || []).filter((_, i) => i !== idx);
+    admDb.ref("trustpolicy_system/settings/artificialLeaderboard").set(next).then(() => admToast("এন্ট্রি মুছে ফেলা হয়েছে"));
+  }
+
+  function admAddInboxNotice() {
+    if (!admDb) return;
+    const title = document.getElementById("af-inbox-title").value.trim();
+    const body = document.getElementById("af-inbox-body").value.trim();
+    if (!title || !body) return admToast("শিরোনাম ও বার্তা দিন");
+    const next = [{ title, body }, ...(admState.settings.inboxNotices || [])].slice(0, 20);
+    admDb.ref("trustpolicy_system/settings/inboxNotices").set(next).then(() => {
+      document.getElementById("af-inbox-title").value = "";
+      document.getElementById("af-inbox-body").value = "";
+      admToast("ইনবক্স নোটিস পাঠানো হয়েছে");
+    });
+  }
+
+  function admSaveFeaturesControl() {
+    if (!admDb) return;
+    const spinPool = (document.getElementById("af-spin-pool").value || "5,10,15,20,25,50")
+      .split(",")
+      .map((x) => Number(x.trim()))
+      .filter((n) => !isNaN(n) && n > 0);
+
+    const promoCodes = {};
+    (document.getElementById("af-promo-map").value || "").split(",").forEach((pair) => {
+      const [k, v] = pair.split(":");
+      if (k && v && !isNaN(Number(v.trim()))) promoCodes[k.trim().toUpperCase()] = Number(v.trim());
+    });
+
+    admDb.ref("trustpolicy_system/settings").update({
+      leaderboardEnabled: document.getElementById("af-lb-on").checked,
+      vaultEnabled: document.getElementById("af-vault-on").checked,
+      promoEnabled: document.getElementById("af-promo-on").checked,
+      spinEnabled: document.getElementById("af-spin-on").checked,
+      missionEnabled: document.getElementById("af-mission-on").checked,
+      flashEnabled: document.getElementById("af-flash-on").checked,
+      streakEnabled: document.getElementById("af-streak-on").checked,
+      teamListEnabled: document.getElementById("af-team-on").checked,
+      rankCardEnabled: document.getElementById("af-rank-on").checked,
+      channelEnabled: document.getElementById("af-channel-on").checked,
+      earningBoxEnabled: document.getElementById("af-earn-on").checked,
+      receiptEnabled: document.getElementById("af-receipt-on").checked,
+      inboxEnabled: document.getElementById("af-inbox-on").checked,
+      ticketEnabled: document.getElementById("af-ticket-on").checked,
+      passwordChangeEnabled: document.getElementById("af-pass-on").checked,
+      bookmarkEnabled: document.getElementById("af-bm-on").checked,
+      faqEnabled: document.getElementById("af-faq-on").checked,
+      prefEnabled: document.getElementById("af-pref-on").checked,
+      vaultProfitPercent: Number(document.getElementById("af-vault-pct").value || 10),
+      missionBonus: Number(document.getElementById("af-mission-b").value || 20),
+      flashBonus: Number(document.getElementById("af-flash-b").value || 15),
+      streakBonus: Number(document.getElementById("af-streak-b").value || 25),
+      spinRewards: spinPool.length ? spinPool : [5, 10, 15, 20],
+      promoCodes,
+      faqText: document.getElementById("af-faq-text").value
+    }).then(() => admToast("সব ২০ ফিচার ও র‍্যাঙ্কিং সেটিংস সেভ হয়েছে"));
+  }
+
+  function admRenderTickets() {
+    const box = document.getElementById("adm-ticket-list");
+    if (!box) return;
+    const list = Object.values(admState.tickets || {}).reverse();
+    box.innerHTML = list.length ? list.map((t) => `
+      <div class="adm-surface rounded-2xl p-3.5 space-y-2">
+        <div class="flex justify-between font-extrabold">
+          <span class="text-white">${t.subject} • <span class="text-amber-300">${t.userUid}</span></span>
+          <span class="text-emerald-300">${t.status}</span>
+        </div>
+        <p class="text-rose-100/85">${t.message}</p>
+        <input id="treply-${t.id}" type="text" placeholder="রিপ্লাই লিখুন..." value="${t.reply || ""}" class="w-full px-3 py-2 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" />
+        <button type="button" onclick="admReplyTicket('${t.id}')" class="px-4 py-1.5 rounded-xl adm-gold-btn font-extrabold">রিপ্লাই ও Solved করুন</button>
+      </div>
+    `).join("") : `<p class="text-center text-xs text-rose-200/60 py-8">কোনো সাপোর্ট টিকিট নেই।</p>`;
+  }
+
+  function admReplyTicket(id) {
+    if (!admDb) return;
+    const reply = document.getElementById("treply-" + id).value.trim();
+    admDb.ref("trustpolicy_system/tickets/" + id).update({ reply, status: "Solved" }).then(() => admToast("টিকিটের রিপ্লাই পাঠানো হয়েছে"));
+  }
+
+  function admRenderPackages() {
+    const box = document.getElementById("adm-pkg-list");
+    if (!box) return;
+    box.innerHTML = (admState.packages || []).map((p, i) => `
+      <div class="adm-surface rounded-2xl p-3.5 space-y-2 text-xs">
+        <p class="font-extrabold text-amber-300">${p.name} (${p.id})</p>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-rose-200/70 block">দাম (৳)</label><input id="pkg-price-${i}" type="number" value="${p.price}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" /></div>
+          <div><label class="text-rose-200/70 block">দৈনিক কাজ</label><input id="pkg-ads-${i}" type="number" value="${p.dailyAds}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" /></div>
+          <div><label class="text-rose-200/70 block">কাজের আয় (৳)</label><input id="pkg-rew-${i}" type="number" value="${p.adReward}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" /></div>
+          <div><label class="text-rose-200/70 block">মেয়াদ (দিন)</label><input id="pkg-val-${i}" type="number" value="${p.validityDays || 30}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#12050b] border border-rose-900/70 text-white" /></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function admSavePackages() {
+    if (!admDb) return;
+    const next = (admState.packages || []).map((p, i) => ({
+      ...p,
+      price: Number(document.getElementById("pkg-price-" + i)?.value ?? p.price),
+      dailyAds: Number(document.getElementById("pkg-ads-" + i)?.value ?? p.dailyAds),
+      adReward: Number(document.getElementById("pkg-rew-" + i)?.value ?? p.adReward),
+      validityDays: Number(document.getElementById("pkg-val-" + i)?.value ?? (p.validityDays || 30))
+    }));
+    admDb.ref("trustpolicy_system/packages").set(next).then(() => admToast("সব প্যাকেজ সংরক্ষিত হয়েছে"));
+  }
+
+  function admFillForms() {
+    const s = admState.settings || {};
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v ?? ""; };
+    const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+
+    setVal("adm-notice", s.notice);
+    setVal("adm-global-popup", s.globalPopupAnnouncement);
+    setChk("adm-maint-mode", s.maintenanceMode);
+    setVal("adm-maint-msg", s.maintenanceMessage);
+
+    setChk("af-lb-on", s.leaderboardEnabled !== false);
+    setChk("af-vault-on", s.vaultEnabled !== false);
+    setChk("af-promo-on", s.promoEnabled !== false);
+    setChk("af-spin-on", s.spinEnabled !== false);
+    setChk("af-mission-on", s.missionEnabled !== false);
+    setChk("af-flash-on", s.flashEnabled !== false);
+    setChk("af-streak-on", s.streakEnabled !== false);
+    setChk("af-team-on", s.teamListEnabled !== false);
+    setChk("af-rank-on", s.rankCardEnabled !== false);
+    setChk("af-channel-on", s.channelEnabled !== false);
+    setChk("af-earn-on", s.earningBoxEnabled !== false);
+    setChk("af-receipt-on", s.receiptEnabled !== false);
+    setChk("af-inbox-on", s.inboxEnabled !== false);
+    setChk("af-ticket-on", s.ticketEnabled !== false);
+    setChk("af-pass-on", s.passwordChangeEnabled !== false);
+    setChk("af-bm-on", s.bookmarkEnabled !== false);
+    setChk("af-faq-on", s.faqEnabled !== false);
+    setChk("af-pref-on", s.prefEnabled !== false);
+
+    setVal("af-vault-pct", s.vaultProfitPercent ?? 10);
+    setVal("af-mission-b", s.missionBonus ?? 20);
+    setVal("af-flash-b", s.flashBonus ?? 15);
+    setVal("af-streak-b", s.streakBonus ?? 25);
+    setVal("af-spin-pool", (s.spinRewards || [5, 10, 15, 20, 25, 50]).join(","));
+    const pStr = Object.entries(s.promoCodes || {}).map(([k, v]) => `${k}:${v}`).join(",");
+    setVal("af-promo-map", pStr);
+    setVal("af-faq-text", s.faqText || "");
+
+    setVal("aset-pay-mode", s.paymentMode || "trx");
+    setVal("aset-bkash", s.paymentNumbers?.bkash || "");
+    setVal("aset-nagad", s.paymentNumbers?.nagad || "");
+    setVal("aset-rocket", s.paymentNumbers?.rocket || "");
+    setVal("aset-ref-new", s.newUserReferBonus ?? 200);
+    setVal("aset-ref-inv", s.referrerBonus ?? 100);
+    setVal("aset-chk-b", s.dailyCheckinBonus ?? 15);
+    setVal("aset-min-dep", s.minDeposit ?? 500);
+    setVal("aset-min-wd", s.minWithdraw ?? 800);
+    setVal("aset-p2p-fee", s.p2pFeePercent ?? 0);
+    setChk("aset-rc-on", s.rechargeEnabled !== false);
+    setChk("aset-p2p-on", s.p2pEnabled !== false);
+    setVal("aset-min-rc", s.minRecharge ?? 20);
+    setVal("aset-max-rc", s.maxRecharge ?? 500);
+    setVal("aset-lim-rc", s.dailyRechargeLimit ?? 3);
+    setVal("aset-tg-url", s.telegramSupportUrl || "");
+    setVal("aset-ch-url", s.channelUrl || "");
+    setVal("aset-admin-pin", admState.adminPin || "1234");
+  }
+
+  function admSaveSettings() {
+    if (!admDb) return;
+    const newPin = document.getElementById("aset-admin-pin").value.trim() || "1234";
+    admDb.ref("trustpolicy_system/adminPin").set(newPin);
+    admDb.ref("trustpolicy_system/settings").update({
+      paymentMode: document.getElementById("aset-pay-mode").value,
+      paymentNumbers: {
+        bkash: document.getElementById("aset-bkash").value.trim(),
+        nagad: document.getElementById("aset-nagad").value.trim(),
+        rocket: document.getElementById("aset-rocket").value.trim()
+      },
+      newUserReferBonus: Number(document.getElementById("aset-ref-new").value || 200),
+      referrerBonus: Number(document.getElementById("aset-ref-inv").value || 100),
+      dailyCheckinBonus: Number(document.getElementById("aset-chk-b").value || 15),
+      minDeposit: Number(document.getElementById("aset-min-dep").value || 500),
+      minWithdraw: Number(document.getElementById("aset-min-wd").value || 800),
+      p2pFeePercent: Number(document.getElementById("aset-p2p-fee").value || 0),
+      rechargeEnabled: document.getElementById("aset-rc-on").checked,
+      p2pEnabled: document.getElementById("aset-p2p-on").checked,
+      minRecharge: Number(document.getElementById("aset-min-rc").value || 20),
+      maxRecharge: Number(document.getElementById("aset-max-rc").value || 500),
+      dailyRechargeLimit: Number(document.getElementById("aset-lim-rc").value || 3),
+      telegramSupportUrl: document.getElementById("aset-tg-url").value.trim(),
+      channelUrl: document.getElementById("aset-ch-url").value.trim()
+    }).then(() => admToast("সব সেটিংস সংরক্ষিত হয়েছে"));
+  }
+
+  admInit();
 </script>
 </body>
 </html>
